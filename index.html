@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Інтерактивний урок для здобувачів освіти КЗ СОР «Шосткинський фаховий медичний коледж»: пожежна безпека та електробезпека в навчальних аудиторіях і в побуті.">
+<meta name="theme-color" content="#FFF8F0">
+<title>Пожежна безпека та електробезпека — Шосткинський фаховий медичний коледж</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 56 13v18c0 15-10 24-24 29C18 55 8 46 8 31V13Z' fill='%23E8442A'/%3E%3Cpath d='M32 18c4 7 10 10 10 18a10 10 0 0 1-20 0c0-5 3-8 5-11 .5 3 2 5 4 5-1-5 0-9 1-12z' fill='%23FFB020'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ ПАЛІТРА / БАЗА ============ */
+:root{
+  --paper:#FFF8F0; --paper2:#FBEFE3; --card:#FFFFFF;
+  --line:#F0DFCE; --line2:#E4CFB8;
+  --ink:#2A1E14; --ink2:#6B5A4A; --ink3:#9A8876;
+  --fire:#E8442A; --fire-deep:#B7290E; --fire-soft:#FFE9E0;
+  --ember:#FF8A00; --amber:#FFB020; --amber-deep:#9A5B00; --amber-soft:#FFF3D6;
+  --volt:#1E5EFF; --volt-deep:#0B3EBF; --volt-soft:#E7EEFF;
+  --cyan:#00A6C8; --cyan-deep:#00708A; --cyan-soft:#DFF7FC;
+  --leaf:#149A52; --leaf-deep:#0B6B37; --leaf-soft:#E2F7E9;
+  --danger:#D92D20; --danger-deep:#A61B12; --danger-soft:#FEE4E2;
+  --grape:#8A3FFC; --grape-deep:#6326C7; --grape-soft:#F1E8FF;
+  --shadow:0 12px 32px rgba(122,62,24,.10);
+  --shadow-lg:0 24px 60px rgba(122,62,24,.16);
+  --r:20px;
+  --disp:'Unbounded',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:#E8442A #FBEFE3}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--fire-soft);color:var(--fire-deep)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper2);border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--fire),var(--ember));border-radius:8px;border:3px solid var(--paper2)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--fire-deep),var(--fire))}
+.scrolly::-webkit-scrollbar{width:8px}
+.scrolly::-webkit-scrollbar-thumb{border-width:2px}
+.scrolly{scrollbar-width:thin;scrollbar-color:#E8442A #FBEFE3}
+:focus-visible{outline:3px solid var(--volt);outline-offset:2px;border-radius:6px}
+img,svg{display:block;max-width:100%}
+a{color:var(--volt-deep)}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic-sm{width:16px;height:16px}.ic-lg{width:28px;height:28px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.skip{position:fixed;top:-60px;left:16px;z-index:2000;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;transition:top .2s}
+.skip:focus{top:12px}
+h1,h2,h3{font-family:var(--disp);line-height:1.15;letter-spacing:-.01em}
+/* ============ КНОПКИ / ЧИПИ ============ */
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:15px;padding:13px 22px;border-radius:14px;transition:transform .18s,box-shadow .18s,filter .18s;text-decoration:none;line-height:1.2}
+.btn:active{transform:scale(.97)}
+.btn-fire{background:linear-gradient(135deg,#D63E1F 0%,#B7290E 60%,#A32408 100%);color:#fff;box-shadow:0 8px 20px rgba(183,41,14,.32)}
+.btn-fire:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(183,41,14,.4);filter:brightness(1.06)}
+.btn-volt{background:linear-gradient(135deg,#2E6BFF,#0B3EBF);color:#fff;box-shadow:0 8px 20px rgba(11,62,191,.28)}
+.btn-volt:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn-ghost{border:2px solid var(--line2);background:var(--card);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink3);transform:translateY(-2px)}
+.btn-soft{background:var(--acc-soft,var(--fire-soft));color:var(--acc-deep,var(--fire-deep));border:2px solid transparent}
+.btn-soft:hover{border-color:currentColor;transform:translateY(-2px)}
+.btn-sm{padding:9px 15px;font-size:13.5px;border-radius:11px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.pill b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.tag-req{background:var(--leaf-soft);color:var(--leaf-deep)}
+.tag-ban{background:var(--danger-soft);color:var(--danger-deep)}
+.tag-warn{background:var(--amber-soft);color:var(--amber-deep)}
+.tag-info{background:var(--volt-soft);color:var(--volt-deep)}
+/* ============ НАВІГАЦІЯ ============ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,248,240,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+#nav.scrolled{border-color:var(--line);box-shadow:0 6px 24px rgba(122,62,24,.08)}
+.nav-in{max-width:1280px;margin:0 auto;padding:0 20px;height:74px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
+.brand-mark{width:42px;height:46px;flex:none}
+.brand-txt{line-height:1.25;min-width:0}
+.brand-txt small{display:block;font-size:10.5px;font-weight:600;color:var(--ink2);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
+.brand-txt b{font-family:var(--disp);font-size:13.5px;font-weight:700;color:var(--fire-deep)}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{position:relative;text-decoration:none;color:var(--ink2);font-weight:600;font-size:13.5px;padding:9px 11px;border-radius:10px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--ink);background:var(--paper2)}
+.nav-links a.on{color:var(--fire-deep)}
+.nav-links a.on::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--fire),var(--amber))}
+.nav-act{display:flex;align-items:center;gap:10px}
+#sndBtn{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line2);background:var(--card);display:grid;place-items:center;color:var(--volt-deep);transition:.2s}
+#sndBtn:hover{border-color:var(--volt);transform:translateY(-1px)}
+#sndBtn[aria-pressed="true"]{color:var(--ink3);background:var(--paper2)}
+#burger{display:none;width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line2);background:var(--card);place-items:center;color:var(--ink)}
+#progressBar{position:absolute;left:0;bottom:-3px;height:3px;width:0;background:linear-gradient(90deg,var(--fire),var(--amber),var(--volt));border-radius:0 3px 3px 0;transition:width .1s linear}
+#mobilePanel{display:none;position:fixed;top:74px;left:0;right:0;z-index:99;background:rgba(255,248,240,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 20px 20px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.25s}
+#mobilePanel.open{transform:none;opacity:1;pointer-events:auto}
+#mobilePanel a{display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700;border-bottom:1px dashed var(--line)}
+#mobilePanel a:hover{background:var(--paper2)}
+#mobilePanel .btn{margin-top:14px;width:100%;justify-content:center}
+/* ============ HERO ============ */
+#hero{position:relative;padding:158px 0 70px;overflow:hidden;
+  background:radial-gradient(1100px 520px at 85% -10%,#FFE9D2 0%,transparent 60%),
+             radial-gradient(900px 500px at -10% 30%,#FFF3D6 0%,transparent 55%),
+             radial-gradient(700px 420px at 55% 115%,#E7EEFF 0%,transparent 60%),var(--paper)}
+#hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(42,30,20,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(700px 500px at 30% 30%,#000 0%,transparent 75%);pointer-events:none}
+#heroFx{position:absolute;inset:-10% 0;pointer-events:none;will-change:transform}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:blobDrift 16s ease-in-out infinite alternate}
+.blob-1{width:420px;height:420px;left:-120px;top:-60px;background:radial-gradient(circle,#FFB59E,#FF8A00 70%)}
+.blob-2{width:360px;height:360px;right:-80px;top:12%;background:radial-gradient(circle,#FFD98F,#FFB020 70%);animation-delay:-6s}
+.blob-3{width:300px;height:300px;left:34%;bottom:-140px;background:radial-gradient(circle,#A9C4FF,#1E5EFF 75%);opacity:.3;animation-delay:-11s}
+@keyframes blobDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,-34px) scale(1.12)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:700;color:var(--ink2);box-shadow:var(--shadow);animation:fadeUp .7s .05s both}
+.hero-eyebrow .ic{color:var(--fire)}
+#hero h1{font-size:clamp(2.1rem,4.6vw,3.9rem);font-weight:800;margin:22px 0 8px;animation:fadeUp .7s .15s both}
+#hero h1 .l1{background:linear-gradient(100deg,var(--fire-deep),var(--fire) 45%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+#hero h1 .l2{background:linear-gradient(100deg,var(--volt-deep),var(--volt) 50%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-family:var(--disp);font-size:clamp(.95rem,1.7vw,1.25rem);font-weight:700;color:var(--ink2);animation:fadeUp .7s .25s both}
+.hero-lead{margin:18px 0 26px;max-width:56ch;color:var(--ink2);font-size:16.5px;animation:fadeUp .7s .35s both}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .7s .45s both}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;animation:fadeUp .7s .55s both}
+.hchip{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px;box-shadow:var(--shadow);transition:.2s;text-align:left}
+button.hchip:hover{transform:translateY(-3px);border-color:currentColor}
+.hchip .n{font-family:var(--disp);font-weight:800;font-size:19px;line-height:1}
+.hchip small{display:block;font-size:11px;font-weight:600;color:var(--ink2);margin-top:3px}
+.hchip-fire{color:var(--fire-deep)}.hchip-volt{color:var(--volt-deep)}.hchip-cyan{color:var(--cyan-deep)}.hchip-leaf{color:var(--leaf-deep)}
+.hchip .ic{width:24px;height:24px}
+/* емблема */
+.emblem-zone{position:relative;animation:fadeUp .8s .3s both}
+.emblem{width:min(400px,86%);margin:0 auto;filter:drop-shadow(0 24px 40px rgba(183,41,14,.18))}
+.flameAnim{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(1) rotate(-1deg)}to{transform:scaleY(1.07) rotate(1.5deg)}}
+.boltAnim{animation:boltPulse 2.4s ease-in-out infinite}
+@keyframes boltPulse{0%,100%{opacity:1}50%{opacity:.72}}
+.spinRing{transform-box:fill-box;transform-origin:center;animation:spinSlow 60s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.twinkle{animation:twinkle 2.2s ease-in-out infinite}
+.twinkle.t2{animation-delay:-.8s}.twinkle.t3{animation-delay:-1.5s}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.fchip{position:absolute;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:9px 14px;font-size:12.5px;font-weight:800;box-shadow:var(--shadow-lg);animation:bob 5s ease-in-out infinite;white-space:nowrap}
+.fchip .ic{width:18px;height:18px}
+.fc1{top:6%;left:-2%;color:var(--fire-deep)}
+.fc2{top:24%;right:-4%;color:var(--volt-deep);animation-delay:-1.4s}
+.fc3{bottom:24%;left:-7%;color:var(--cyan-deep);animation-delay:-2.6s}
+.fc4{bottom:4%;right:2%;color:var(--leaf-deep);animation-delay:-3.8s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+/* біжучий рядок */
+.marquee{border-block:1.5px solid var(--line);background:var(--card);overflow:hidden;padding:13px 0}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:marquee 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13.5px;color:var(--ink2);white-space:nowrap}
+.marquee-track .ic{color:var(--fire)}
+.marquee-track span:nth-child(4n+2) .ic{color:var(--volt)}
+.marquee-track span:nth-child(4n+3) .ic{color:var(--leaf)}
+.marquee-track span:nth-child(4n) .ic{color:var(--amber)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* ============ СЕКЦІЇ ============ */
+section{position:relative;padding:92px 0;scroll-margin-top:92px;overflow:hidden}
+.sec-head{position:relative;max-width:760px;margin-bottom:44px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .kicker{justify-content:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-deep);background:var(--acc-soft);border-radius:999px;padding:7px 15px;margin-bottom:16px}
+.sec-head h2{font-size:clamp(1.55rem,3.2vw,2.35rem);font-weight:800}
+.sec-head p{margin-top:12px;color:var(--ink2);font-size:16px}
+.wm{position:absolute;top:34px;right:-6px;font-family:var(--disp);font-weight:800;font-size:clamp(90px,12vw,150px);line-height:1;color:var(--acc-soft);opacity:.55;pointer-events:none;user-select:none;z-index:0}
+section .wrap{position:relative;z-index:1}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.2,.7,.3,1) var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+/* акценти секцій */
+#rules{--acc:var(--fire);--acc-deep:var(--fire-deep);--acc-soft:var(--fire-soft)}
+#hazard{--acc:var(--ember);--acc-deep:var(--amber-deep);--acc-soft:var(--amber-soft);background:linear-gradient(180deg,var(--paper) 0%,#FFF3E2 18%,#FFF3E2 82%,var(--paper) 100%)}
+#electro{--acc:var(--volt);--acc-deep:var(--volt-deep);--acc-soft:var(--volt-soft);background:linear-gradient(180deg,var(--paper) 0%,#F1F6FF 16%,#F1F6FF 84%,var(--paper) 100%)}
+#extinguish{--acc:var(--amber);--acc-deep:var(--amber-deep);--acc-soft:var(--amber-soft)}
+#evacuation{--acc:var(--danger);--acc-deep:var(--danger-deep);--acc-soft:var(--danger-soft);background:linear-gradient(180deg,var(--paper) 0%,#FFF0EC 16%,#FFF0EC 84%,var(--paper) 100%)}
+#firstaid{--acc:var(--leaf);--acc-deep:var(--leaf-deep);--acc-soft:var(--leaf-soft);background:linear-gradient(180deg,var(--paper) 0%,#EFFAF2 16%,#EFFAF2 84%,var(--paper) 100%)}
+#quiz{--acc:var(--grape);--acc-deep:var(--grape-deep);--acc-soft:var(--grape-soft);background:linear-gradient(180deg,var(--paper) 0%,#F7F1FF 16%,#F7F1FF 84%,var(--paper) 100%)}
+#checklist{--acc:var(--cyan);--acc-deep:var(--cyan-deep);--acc-soft:var(--cyan-soft)}
+/* ============ ПРАВИЛА ============ */
+.rules-grid{display:grid;grid-template-columns:330px 1fr;gap:44px;align-items:start}
+.rules-side{position:sticky;top:104px}
+.rules-side .big-ic{width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,var(--fire),var(--ember));display:grid;place-items:center;color:#fff;box-shadow:0 14px 30px rgba(232,68,42,.35);margin-bottom:20px}
+.rules-side .big-ic .ic{width:38px;height:38px}
+.rules-side h3{font-size:1.35rem;margin-bottom:12px}
+.rules-side p{color:var(--ink2);font-size:14.5px}
+.exit-demo{margin-top:22px;background:#0E7A40;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-family:var(--disp);font-size:15px;box-shadow:0 10px 26px rgba(14,122,64,.35);animation:exitGlow 3s ease-in-out infinite}
+@keyframes exitGlow{0%,100%{box-shadow:0 10px 26px rgba(14,122,64,.3)}50%{box-shadow:0 10px 34px rgba(20,154,82,.6)}}
+.rules-group h4{font-family:var(--disp);font-size:1.05rem;display:flex;align-items:center;gap:10px;margin:0 0 18px}
+.rules-group h4 .ic{color:var(--acc-deep)}
+.rules-group + .rules-group{margin-top:40px;padding-top:36px;border-top:2px dashed var(--line2)}
+.rule-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rule{padding:22px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.rule::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--rc,var(--fire)),transparent)}
+.rule:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.rule .r-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;background:var(--rb,var(--fire-soft));color:var(--rc,var(--fire-deep))}
+.rule h5{font-size:15.5px;font-weight:800;margin-bottom:7px;display:flex;align-items:start;justify-content:space-between;gap:8px}
+.rule p{font-size:13.5px;color:var(--ink2)}
+.rule .tag{flex:none;margin-top:1px}
+/* ============ ТРЕНАЖЕР НЕБЕЗПЕК ============ */
+.hz-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.tabs{display:flex;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:5px}
+.tab{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--ink2);transition:.2s}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,var(--fire),var(--ember));color:#fff;box-shadow:0 6px 16px rgba(232,68,42,.3)}
+.hz-stats{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.hz-grid{display:grid;grid-template-columns:1fr 330px;gap:22px;align-items:start}
+.scene-wrap{position:relative;padding:10px;border-radius:24px}
+.scene-wrap svg.scene{width:100%;height:auto;border-radius:16px;background:#FAEDDD}
+.scene-cap{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2);font-weight:600;padding:10px 8px 2px}
+.scene-cap .ic{color:var(--amber-deep)}
+.hz{cursor:pointer}
+.hz-hit{fill:rgba(0,0,0,0)}
+.hz:focus{outline:none}
+.hz:focus-visible .hz-hit{stroke:var(--volt);stroke-width:3;stroke-dasharray:7 5}
+.hz-ring{fill:none;stroke-width:4;stroke-dasharray:11 8;opacity:0;pointer-events:none;transition:opacity .3s}
+.hz-badge{opacity:0;pointer-events:none;transition:opacity .3s;transform-box:fill-box}
+.hz-badge circle{fill:var(--leaf)}
+.hz.found .hz-ring{opacity:1;stroke:var(--leaf);transform-box:fill-box;transform-origin:center;animation:ringSpin 14s linear infinite}
+.hz.found .hz-badge{opacity:1}
+.hz.found .heatwave,.hz.found .sparkle,.hz.found .smokeRise,.hz.found .flicker{animation-play-state:paused;opacity:.3}
+.hz-ring.hint{opacity:1;stroke:var(--amber);animation:hintBlink .5s ease-in-out 5}
+.hz-ring.flash{opacity:1;stroke:var(--volt);animation:hintBlink .4s ease-in-out 3}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes hintBlink{0%,100%{opacity:.15}50%{opacity:1}}
+.heatwave path{animation:heatUp 1.6s ease-in-out infinite}
+.heatwave path:nth-child(2){animation-delay:-.5s}.heatwave path:nth-child(3){animation-delay:-1s}
+@keyframes heatUp{0%{opacity:0;transform:translateY(4px)}45%{opacity:.9}100%{opacity:0;transform:translateY(-7px)}}
+.sparkle{animation:sparkFlash .8s ease-in-out infinite}
+@keyframes sparkFlash{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:1;transform:scale(1.12)}}
+.sparkle,.heatwave path,.smokeRise path{transform-box:fill-box;transform-origin:center}
+.smokeRise path{animation:smokeUp 2.6s ease-in-out infinite}
+.smokeRise path:nth-child(2){animation-delay:-1.2s}
+@keyframes smokeUp{0%{opacity:0;transform:translateY(5px)}40%{opacity:.75}100%{opacity:0;transform:translateY(-12px)}}
+.flicker{transform-box:fill-box;transform-origin:50% 100%;animation:flick .7s ease-in-out infinite alternate}
+.scene-ov{position:absolute;inset:10px;border-radius:16px;background:rgba(255,250,243,.9);backdrop-filter:blur(7px);display:grid;place-items:center;text-align:center;padding:24px;z-index:5}
+.scene-ov[hidden]{display:none}
+.ov-in{max-width:400px}
+.ov-stars{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
+.ov-stars .ic{width:34px;height:34px;color:var(--amber);fill:var(--amber);stroke:var(--amber-deep)}
+.ov-stars .ic.off{color:var(--line2);fill:var(--line2);stroke:var(--line2)}
+.scene-ov h3{font-size:1.4rem;margin-bottom:8px}
+.scene-ov p{color:var(--ink2);font-size:14px;margin-bottom:6px}
+.ov-score{font-family:var(--disp);font-weight:800;font-size:2rem;color:var(--fire-deep);margin:8px 0}
+.ov-best{display:inline-block;background:var(--amber-soft);color:var(--amber-deep);font-weight:800;font-size:12.5px;border-radius:999px;padding:5px 13px;margin-bottom:14px}
+.ov-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hz-panel{padding:20px;max-height:604px;overflow:auto}
+.hz-panel h4{font-family:var(--disp);font-size:.95rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.hz-panel h4 .ic{color:var(--amber-deep)}
+.hz-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.hz-item{display:flex;gap:12px;padding:13px;border-radius:14px;border:1.5px dashed var(--line2);background:var(--paper);transition:.25s;align-items:flex-start}
+.hz-item .hz-idx{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--paper2);color:var(--ink3)}
+.hz-item .hz-name{font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:7px;color:var(--ink3)}
+.hz-item .hz-tip{font-size:12.5px;color:var(--ink3);margin-top:3px}
+.hz-item.found{border:1.5px solid #BCE5CB;background:var(--leaf-soft);cursor:pointer;animation:popIn .4s cubic-bezier(.2,.9,.3,1.4)}
+.hz-item.found:hover{transform:translateX(3px)}
+.hz-item.found .hz-idx{background:var(--leaf);color:#fff}
+.hz-item.found .hz-name{color:var(--leaf-deep)}
+.hz-item.found .hz-tip{color:#2E5C41}
+@keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+/* ============ ЕЛЕКТРО КАЛЬКУЛЯТОР ============ */
+.el-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:24px;align-items:start}
+.calc{padding:26px}
+.calc h3{font-size:1.1rem;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.calc h3 .ic{color:var(--volt)}
+.calc .sub{font-size:13.5px;color:var(--ink2);margin-bottom:18px}
+.ap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ap{display:flex;align-items:center;gap:11px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-weight:700;font-size:13.5px;text-align:left;transition:.18s;color:var(--ink)}
+.ap .ic{color:var(--ink3);transition:.18s}
+.ap .w{margin-left:auto;font-size:12px;font-weight:800;color:var(--ink3);font-variant-numeric:tabular-nums}
+.ap:hover{border-color:var(--volt);transform:translateY(-2px)}
+.ap[aria-pressed="true"]{border-color:var(--volt);background:var(--volt-soft);box-shadow:0 6px 16px rgba(30,94,255,.14)}
+.ap[aria-pressed="true"] .ic,.ap[aria-pressed="true"] .w{color:var(--volt-deep)}
+.calc-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0;padding:14px;border-radius:14px;background:var(--paper);border:1.5px dashed var(--line2)}
+.calc-ctrl label{font-size:13px;font-weight:700;color:var(--ink2)}
+.calc-ctrl select{font-family:inherit;font-weight:800;font-size:13.5px;padding:9px 12px;border-radius:10px;border:2px solid var(--line2);background:var(--card);color:var(--volt-deep);cursor:pointer}
+.calc-ctrl .sp{margin-left:auto;display:flex;gap:8px}
+.meter{display:grid;grid-template-columns:1fr 170px;gap:20px;align-items:center;margin-top:6px}
+.meter-nums{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+#wOut{font-family:var(--disp);font-weight:800;font-size:2.5rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.meter-nums .unit{font-weight:800;color:var(--ink3)}
+#aOut{font-weight:800;color:var(--volt-deep);font-variant-numeric:tabular-nums}
+.limit-line{font-size:12.5px;color:var(--ink2);margin:6px 0 10px}
+.load-track{height:15px;border-radius:99px;background:var(--paper2);border:1px solid var(--line);overflow:hidden;position:relative}
+#loadBar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2FBF6B,var(--leaf));transition:width .5s cubic-bezier(.2,.8,.2,1),background .4s}
+#loadBar.warn{background:linear-gradient(90deg,var(--amber),var(--ember))}
+#loadBar.hot{background:linear-gradient(90deg,var(--ember),var(--fire),var(--danger))}
+.load-marks{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:var(--ink3);margin-top:5px}
+#overBadge{display:none;margin-top:9px;font-size:12.5px;font-weight:800;color:var(--danger-deep);background:var(--danger-soft);border-radius:9px;padding:6px 11px;width:max-content}
+#overBadge.show{display:block;animation:popIn .3s}
+.gauge-box{position:relative}
+#needle{transform-origin:110px 115px;transition:transform .6s cubic-bezier(.2,.8,.25,1.15)}
+.outlet-row{display:flex;gap:18px;align-items:center;margin-top:20px;padding-top:18px;border-top:1.5px dashed var(--line2)}
+#outletWrap{width:120px;flex:none}
+#outletWrap .glowA,#outletWrap .glowR,#outletWrap .sparks,#outletWrap .smoke,#outletWrap .plugvis{opacity:0;transition:opacity .4s}
+#outletWrap.has .plugvis{opacity:1}
+#outletWrap.warn .glowA{opacity:.55}
+#outletWrap.hot .glowR{opacity:.8}
+#outletWrap.hot .sparks{opacity:1;animation:sparkFlash .5s infinite}
+#outletWrap.hot .smoke{opacity:1}
+#outletWrap.hot .plate{stroke:var(--danger)}
+#outletWrap .smoke path{animation:smokeUp 2s ease-in-out infinite;transform-box:fill-box}
+#outletWrap .smoke path:nth-child(2){animation-delay:-1s}
+.verdict{flex:1;border-radius:16px;padding:16px 18px;border:2px solid var(--line);background:var(--paper);transition:.3s}
+.verdict h4{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:800;margin-bottom:5px}
+.verdict p{font-size:13px;color:var(--ink2)}
+.verdict.v-ok{border-color:#BCE5CB;background:var(--leaf-soft)}.verdict.v-ok h4{color:var(--leaf-deep)}
+.verdict.v-warn{border-color:#F5D48A;background:var(--amber-soft)}.verdict.v-warn h4{color:var(--amber-deep)}
+.verdict.v-hot{border-color:#F5B5B0;background:var(--danger-soft);animation:shake .5s}.verdict.v-hot h4{color:var(--danger-deep)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.el-side{display:flex;flex-direction:column;gap:14px}
+.sign-card{display:flex;gap:14px;padding:17px 18px;align-items:flex-start;transition:transform .2s}
+.sign-card:hover{transform:translateX(5px)}
+.sign-card .s-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-deep)}
+.sign-card h5{font-size:14px;font-weight:800}
+.sign-card p{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.golden{padding:20px;background:linear-gradient(135deg,#0B3EBF,#1E5EFF 55%,#00A6C8);color:#fff;border-radius:var(--r);box-shadow:0 16px 36px rgba(11,62,191,.3)}
+.golden h4{font-family:var(--disp);font-size:.95rem;margin-bottom:12px;display:flex;gap:9px;align-items:center}
+.golden li{list-style:none;display:flex;gap:10px;font-size:13.5px;font-weight:600;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.25)}
+.golden li:last-child{border:0}
+.golden .ic{color:#FFD98F}
+/* ============ ВОГНЕГАСНИКИ ============ */
+.ext-sim{max-width:880px;margin:0 auto;padding:28px;position:relative;overflow:hidden}
+.ext-sim::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--fire),var(--amber),var(--ember))}
+.sim-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sim-dots{display:flex;gap:6px;margin-left:auto}
+.sim-dot{width:11px;height:11px;border-radius:50%;background:var(--line2);transition:.3s}
+.sim-dot.cur{background:var(--amber);transform:scale(1.25)}
+.sim-dot.best{background:var(--leaf)}.sim-dot.ok{background:var(--amber)}.sim-dot.bad{background:var(--danger)}
+.sim-scene{display:flex;gap:18px;align-items:center;padding:18px;border-radius:16px;background:var(--amber-soft);border:1.5px solid #F5D48A;margin-bottom:18px}
+.sim-scene .s-ic{flex:none;width:64px;height:64px;border-radius:18px;background:var(--card);display:grid;place-items:center;color:var(--fire-deep);box-shadow:var(--shadow)}
+.sim-scene .s-ic .ic{width:34px;height:34px}
+.sim-scene h3{font-size:1.05rem;margin-bottom:4px}
+.sim-scene p{font-size:13px;color:var(--ink2)}
+.sim-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sim-opt{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-weight:700;font-size:13.5px;text-align:center;transition:.18s;line-height:1.35}
+.sim-opt .ic{width:30px;height:30px;color:var(--fire-deep)}
+.sim-opt:hover{border-color:var(--amber);transform:translateY(-4px);box-shadow:var(--shadow)}
+.sim-opts.locked .sim-opt{pointer-events:none;opacity:.55}
+.sim-opt.chosen{opacity:1}
+.sim-opt.v-best{border-color:var(--leaf);background:var(--leaf-soft);opacity:1}
+.sim-opt.v-ok{border-color:var(--amber);background:var(--amber-soft);opacity:1}
+.sim-opt.v-bad{border-color:var(--danger);background:var(--danger-soft);opacity:1}
+.sim-opt.best-hint{box-shadow:0 0 0 3px rgba(20,154,82,.35);opacity:1}
+.sim-feed{margin-top:16px;border-radius:14px;padding:16px 18px;display:none;animation:popIn .35s}
+.sim-feed.show{display:block}
+.sim-feed.f-best{background:var(--leaf-soft);border:1.5px solid #BCE5CB}
+.sim-feed.f-ok{background:var(--amber-soft);border:1.5px solid #F5D48A}
+.sim-feed.f-bad{background:var(--danger-soft);border:1.5px solid #F5B5B0}
+.sim-feed h4{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:800;margin-bottom:5px}
+.sim-feed.f-best h4{color:var(--leaf-deep)}.sim-feed.f-ok h4{color:var(--amber-deep)}.sim-feed.f-bad h4{color:var(--danger-deep)}
+.sim-feed p{font-size:13.5px;color:var(--ink2)}
+.sim-pts{margin-left:auto;font-family:var(--disp);font-weight:800;font-size:14px}
+.sim-next{margin-top:16px;display:flex;justify-content:flex-end}
+.sim-end{text-align:center;padding:14px 0}
+.sim-end .big{font-family:var(--disp);font-weight:800;font-size:3rem;color:var(--amber-deep)}
+.sim-end h3{font-size:1.3rem;margin:8px 0}
+.sim-end p{color:var(--ink2);font-size:14px;margin-bottom:18px}
+.ext-refs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:880px;margin:26px auto 0}
+.ext-ref{padding:22px;transition:transform .2s}
+.ext-ref:hover{transform:translateY(-5px)}
+.ext-ref .e-ic{width:52px;height:52px;border-radius:15px;background:var(--fire-soft);color:var(--fire-deep);display:grid;place-items:center;margin-bottom:13px}
+.ext-ref .e-ic .ic{width:28px;height:28px}
+.ext-ref h4{font-size:15px;font-weight:800;margin-bottom:4px}
+.ext-ref .cls{font-size:11.5px;font-weight:800;color:var(--volt-deep);letter-spacing:.04em;margin-bottom:9px}
+.ext-ref ul{list-style:none}
+.ext-ref li{display:flex;gap:8px;font-size:12.5px;color:var(--ink2);padding:4px 0}
+.ext-ref li .ic{width:15px;height:15px;margin-top:2px}
+.ext-ref li.yes .ic{color:var(--leaf)}.ext-ref li.no .ic{color:var(--danger)}
+/* ============ ЕВАКУАЦІЯ ============ */
+.ev-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.ev-card{padding:24px}
+.ev-card h3{font-size:1.05rem;display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.ev-card .sub{font-size:13px;color:var(--ink2);margin-bottom:16px}
+.ev-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ev-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .2s,background .2s,transform .2s;cursor:grab}
+.ev-item:active{cursor:grabbing}
+.ev-item.dragging{opacity:.4}
+.ev-item.drop-hint{border-color:var(--volt);border-style:dashed}
+.ev-item .grip{color:var(--ink3);flex:none}
+.ev-item .pos{flex:none;width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--danger),var(--fire));color:#fff;font-weight:800;font-size:13.5px;display:grid;place-items:center}
+.ev-item .txt{font-size:13.5px;font-weight:600;flex:1}
+.ev-item .mvs{display:flex;flex-direction:column;gap:3px}
+.ev-item .mv{width:27px;height:24px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink2);transition:.15s}
+.ev-item .mv:hover{border-color:var(--volt);color:var(--volt-deep)}
+.ev-item .mv .ic{width:13px;height:13px}
+.ev-item.ok{border-color:var(--leaf);background:var(--leaf-soft)}
+.ev-item.bad{border-color:var(--danger);background:var(--danger-soft);animation:shake .45s}
+.ev-ctrl{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+#evBanner{display:none;margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--leaf-soft);border:1.5px solid #BCE5CB;color:var(--leaf-deep);font-weight:800;align-items:center;gap:10px}
+#evBanner.show{display:flex;animation:popIn .4s}
+.ev-side{display:flex;flex-direction:column;gap:16px}
+.dd-card{padding:20px}
+.dd-card h4{font-family:var(--disp);font-size:.9rem;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.dd-card.do h4{color:var(--leaf-deep)}.dd-card.dont h4{color:var(--danger-deep)}
+.dd-card li{list-style:none;display:flex;gap:10px;font-size:13.5px;color:var(--ink2);padding:6px 0}
+.dd-card li .ic{width:17px;height:17px;margin-top:2px}
+.dd-card.do li .ic{color:var(--leaf)}.dd-card.dont li .ic{color:var(--danger)}
+.trapped{padding:22px;background:linear-gradient(135deg,var(--danger-deep),var(--danger) 60%,var(--fire));color:#fff;border-radius:var(--r);box-shadow:0 16px 36px rgba(217,45,32,.3)}
+.trapped h4{font-family:var(--disp);font-size:.95rem;display:flex;gap:9px;align-items:center;margin-bottom:10px}
+.trapped p{font-size:13.5px;line-height:1.65}
+.trapped b{color:#FFD98F}
+/* ============ ПЕРША ДОПОМОГА ============ */
+.fa-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.fa-card{padding:24px}
+.fa-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.fa-head .f-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.fa-burn .f-ic{background:var(--fire-soft);color:var(--fire-deep)}
+.fa-shock .f-ic{background:var(--volt-soft);color:var(--volt-deep)}
+.fa-head h3{font-size:1.05rem}
+.fa-head small{display:block;font-family:var(--body);font-weight:600;font-size:12px;color:var(--ink2);margin-top:3px}
+details.acc{border:1.5px solid var(--line);border-radius:13px;background:var(--paper);margin-bottom:9px;overflow:hidden;transition:border-color .2s}
+details.acc[open]{border-color:#BCE5CB;background:var(--card)}
+.acc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;font-weight:700;font-size:13.5px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .n{flex:none;width:26px;height:26px;border-radius:8px;background:var(--leaf-soft);color:var(--leaf-deep);font-weight:800;font-size:12.5px;display:grid;place-items:center}
+.acc summary .chev{margin-left:auto;color:var(--ink3);transition:transform .25s}
+.acc[open] summary .chev{transform:rotate(180deg)}
+.acc .acc-body{padding:0 15px 14px 53px;font-size:13px;color:var(--ink2)}
+.acc .warn-strip{margin-top:8px;display:flex;gap:8px;background:var(--danger-soft);color:var(--danger-deep);border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700}
+.acc .warn-strip .ic{width:15px;height:15px;margin-top:1px}
+.myths{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.myth{perspective:1100px;min-height:190px;background:none;text-align:left}
+.myth-in{position:relative;width:100%;height:100%;min-height:190px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+.myth[aria-pressed="true"] .myth-in{transform:rotateY(180deg)}
+.myth-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:18px;display:flex;flex-direction:column;border:1.5px solid var(--line)}
+.myth-front{background:var(--card);box-shadow:var(--shadow)}
+.myth-front .q{font-size:13.5px;font-weight:700;line-height:1.5;margin-top:10px}
+.myth-front .hint{margin-top:auto;font-size:11px;font-weight:800;color:var(--ink3);display:flex;gap:6px;align-items:center}
+.myth-front .tag{align-self:flex-start}
+.myth-back{background:linear-gradient(150deg,var(--danger-deep),var(--danger));color:#fff;transform:rotateY(180deg);border-color:transparent}
+.myth-back b{font-family:var(--disp);font-size:1.05rem;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.myth-back p{font-size:12.5px;line-height:1.55}
+/* СЛР тренажер */
+.cpr{margin-top:26px;padding:28px;display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center;position:relative;overflow:hidden}
+.cpr::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--leaf),var(--cyan),var(--volt))}
+.cpr-info h3{font-size:1.15rem;display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.cpr-info h3 .ic{color:var(--leaf-deep)}
+.cpr-info li{list-style:none;display:flex;gap:10px;font-size:13px;color:var(--ink2);padding:5px 0}
+.cpr-info li .ic{width:16px;height:16px;color:var(--leaf);margin-top:2px}
+.cpr-info li b{color:var(--ink)}
+.cpr-stage{display:flex;flex-direction:column;align-items:center;gap:16px}
+.pad-zone{position:relative;width:230px;height:230px;display:grid;place-items:center}
+#padRing{position:absolute;inset:0;border-radius:50%;border:4px solid var(--leaf);opacity:.35;pointer-events:none}
+#pad{width:196px;height:196px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2FBF6B,var(--leaf) 60%,var(--leaf-deep));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 18px 40px rgba(20,154,82,.4),inset 0 -8px 18px rgba(0,0,0,.15);transition:transform .1s;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#pad:active{transform:scale(.94)}
+#pad .ic{width:34px;height:34px}
+#padCount{font-family:var(--disp);font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums}
+#pad small{font-size:11px;font-weight:700;opacity:.85}
+#breathOv{position:absolute;inset:-6px;border-radius:50%;background:rgba(223,247,252,.94);border:3px solid var(--cyan);display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--cyan-deep);font-weight:800;z-index:3;text-align:center}
+#breathOv.show{display:flex;animation:popIn .3s}
+#breathOv .ic{width:40px;height:40px;animation:lung 1.7s ease-in-out infinite}
+@keyframes lung{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+#padFeed{min-height:34px;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;border-radius:999px;padding:7px 16px;background:var(--paper2);color:var(--ink2);transition:.2s}
+#padFeed.pf{background:var(--leaf-soft);color:var(--leaf-deep)}
+#padFeed.gd{background:var(--amber-soft);color:var(--amber-deep)}
+#padFeed.ms{background:var(--danger-soft);color:var(--danger-deep)}
+.cpr-stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cpr-ctrl{display:flex;gap:10px}
+/* ============ ТЕСТ ============ */
+.quiz-card{max-width:780px;margin:0 auto;padding:30px;position:relative;overflow:hidden}
+.quiz-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--grape),var(--volt),var(--cyan))}
+.q-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.q-top .qn{font-family:var(--disp);font-weight:700;font-size:14px;color:var(--grape-deep)}
+.q-best{margin-left:auto}
+.q-track{height:9px;border-radius:99px;background:var(--paper2);overflow:hidden;margin-bottom:22px}
+#qBar{height:100%;width:10%;background:linear-gradient(90deg,var(--grape),var(--volt));border-radius:99px;transition:width .4s}
+#qText{font-size:1.12rem;font-weight:700;line-height:1.45;margin-bottom:18px;font-family:var(--body)}
+.q-opts{display:flex;flex-direction:column;gap:10px}
+.qopt{display:flex;align-items:center;gap:13px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);text-align:left;font-weight:600;font-size:14px;transition:.18s;line-height:1.4}
+.qopt .let{flex:none;width:30px;height:30px;border-radius:10px;background:var(--grape-soft);color:var(--grape-deep);font-weight:800;font-size:13px;display:grid;place-items:center}
+.qopt:hover{border-color:var(--grape);transform:translateX(5px)}
+.q-opts.locked .qopt{pointer-events:none;opacity:.55}
+.qopt.right{border-color:var(--leaf);background:var(--leaf-soft);opacity:1}
+.qopt.right .let{background:var(--leaf);color:#fff}
+.qopt.wrong{border-color:var(--danger);background:var(--danger-soft);opacity:1;animation:shake .45s}
+.qopt.wrong .let{background:var(--danger);color:#fff}
+#qWhy{display:none;margin-top:16px;border-radius:14px;padding:15px 17px;background:var(--volt-soft);border:1.5px solid #C3D4FF;font-size:13.5px;color:var(--ink2)}
+#qWhy.show{display:flex;gap:11px;animation:popIn .3s}
+#qWhy .ic{color:var(--volt-deep);margin-top:2px}
+#qWhy b{color:var(--volt-deep)}
+.q-next{display:none;justify-content:flex-end;margin-top:16px}
+.q-next.show{display:flex}
+.quiz-end{display:none;text-align:center}
+.quiz-end.show{display:block;animation:popIn .4s}
+.ring-box{position:relative;width:150px;height:150px;margin:6px auto 14px}
+.ring-box svg{transform:rotate(-90deg)}
+#ringFg{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.ring-val{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:1.7rem;color:var(--grape-deep)}
+#endGrade{font-size:1.25rem;margin-bottom:6px}
+#endBest{margin-bottom:16px}
+.end-review{max-height:230px;overflow:auto;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:0 auto 18px;max-width:560px;background:var(--paper)}
+.end-review h4{font-size:13px;font-weight:800;margin-bottom:10px;display:flex;gap:8px;align-items:center;color:var(--danger-deep)}
+.end-review .rv{padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.end-review .rv:last-child{border:0}
+.end-review .rv b{display:block;margin-bottom:3px}
+.end-review .rv span{color:var(--leaf-deep);font-weight:700}
+.end-review .perfect{color:var(--leaf-deep);font-weight:800;display:flex;gap:8px;align-items:center}
+/* ============ ЧЕКЛИСТ ============ */
+.ck-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start}
+.ck-card{padding:24px}
+.ck-list{display:flex;flex-direction:column;gap:10px}
+.ck{display:flex;align-items:center;gap:13px;padding:13px 15px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-weight:600;font-size:13.5px;transition:.18s;line-height:1.45}
+.ck:hover{border-color:var(--cyan)}
+.ck input{position:absolute;opacity:0;width:1px;height:1px}
+.ck .box{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid var(--line2);display:grid;place-items:center;color:#fff;transition:.18s}
+.ck .box .ic{width:15px;height:15px;opacity:0;transform:scale(.4);transition:.18s}
+.ck.done{border-color:#9ADCE8;background:var(--cyan-soft)}
+.ck.done .box{background:linear-gradient(135deg,var(--cyan),#00708A);border-color:transparent}
+.ck.done .box .ic{opacity:1;transform:scale(1)}
+.ck-side{padding:26px;text-align:center;position:sticky;top:104px}
+.ck-ring{position:relative;width:110px;height:110px;margin:0 auto 12px}
+.ck-ring svg{transform:rotate(-90deg)}
+#ckRing{transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.ck-ring .val{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:1.25rem;color:var(--cyan-deep)}
+#ckCount{font-size:13px;color:var(--ink2);font-weight:600;margin-bottom:18px}
+.ck-side .btn{width:100%;justify-content:center;margin-bottom:9px}
+.ck-note{font-size:11.5px;color:var(--ink3);margin-top:8px;display:flex;gap:6px;align-items:center;justify-content:center}
+/* ============ МОДАЛКА SOS / FAB / ТОСТИ ============ */
+#sosFab{position:fixed;right:22px;bottom:22px;z-index:400;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--fire),var(--danger-deep));color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px rgba(217,45,32,.45);transition:transform .2s}
+#sosFab:hover{transform:scale(1.08)}
+#sosFab::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid rgba(232,68,42,.5);animation:fabPulse 2s ease-out infinite}
+@keyframes fabPulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.25);opacity:0}}
+#sosFab .ic{width:26px;height:26px}
+#sosFab b{font-size:10px;font-family:var(--disp)}
+.modal{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-back{position:absolute;inset:0;background:rgba(42,30,20,.5);backdrop-filter:blur(4px);opacity:0;transition:.25s}
+.modal-box{position:relative;width:min(680px,100%);max-height:88vh;overflow:auto;background:var(--card);border-radius:24px;padding:30px;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(24px) scale(.97);transition:.28s cubic-bezier(.2,.8,.3,1)}
+.modal.open .modal-back{opacity:1}
+.modal.open .modal-box{opacity:1;transform:none}
+.modal-box h3{font-size:1.3rem;display:flex;gap:11px;align-items:center;margin-bottom:6px}
+.modal-box h3 .ic{color:var(--danger)}
+.modal-box .sub{font-size:13.5px;color:var(--ink2);margin-bottom:20px}
+#sosClose{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:11px;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink2)}
+#sosClose:hover{border-color:var(--danger);color:var(--danger)}
+.sos-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.sos-num{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;border:2px solid var(--line);text-decoration:none;color:var(--ink);transition:.18s}
+.sos-num:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.sos-num .n{font-family:var(--disp);font-weight:800;font-size:1.7rem;line-height:1}
+.sos-num small{display:block;font-size:11.5px;font-weight:700;color:var(--ink2);margin-top:3px}
+.sos-num .ic{margin-left:auto;width:22px;height:22px}
+.sos-101{border-color:#F5B5B0;background:var(--danger-soft);color:var(--danger-deep)}
+.sos-112{border-color:#C3D4FF;background:var(--volt-soft);color:var(--volt-deep)}
+.sos-103{border-color:#BCE5CB;background:var(--leaf-soft);color:var(--leaf-deep)}
+.sos-102{border-color:#F5D48A;background:var(--amber-soft);color:var(--amber-deep)}
+.sos-104{border-color:#9ADCE8;background:var(--cyan-soft);color:var(--cyan-deep)}
+.sos-script{background:var(--paper);border:1.5px dashed var(--line2);border-radius:16px;padding:18px}
+.sos-script h4{font-size:13.5px;font-weight:800;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.sos-script li{list-style:none;display:flex;gap:10px;font-size:13px;color:var(--ink2);padding:4px 0}
+.sos-script li b{color:var(--ink)}
+.sos-script .n{flex:none;width:22px;height:22px;border-radius:7px;background:var(--fire-soft);color:var(--fire-deep);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.sos-note{margin-top:12px;font-size:12.5px;font-weight:700;color:var(--danger-deep);display:flex;gap:8px;align-items:center}
+#toasts{position:fixed;left:20px;bottom:20px;z-index:600;display:flex;flex-direction:column;gap:9px;max-width:min(360px,calc(100vw - 110px))}
+.toast{display:flex;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-left-width:5px;border-radius:13px;padding:12px 15px;font-size:13px;font-weight:700;box-shadow:var(--shadow-lg)}
+.toast .ic{width:18px;height:18px}
+.toast.ok{border-left-color:var(--leaf);color:var(--leaf-deep)}
+.toast.warn{border-left-color:var(--amber);color:var(--amber-deep)}
+.toast.err{border-left-color:var(--danger);color:var(--danger-deep)}
+.toast.info{border-left-color:var(--volt);color:var(--volt-deep)}
+.confetti{position:absolute;width:9px;height:13px;border-radius:2px;pointer-events:none;z-index:20}
+/* ============ ФУТЕР ============ */
+footer{background:linear-gradient(160deg,#2A1E14,#3D2417 55%,#4A1E10);color:#F5E7D8;padding:60px 0 30px;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 90% 0%,rgba(232,68,42,.25),transparent 60%),radial-gradient(500px 260px at 5% 100%,rgba(30,94,255,.18),transparent 60%)}
+.ft-grid{position:relative;display:grid;grid-template-columns:1.3fr .8fr .9fr;gap:40px;margin-bottom:36px}
+.ft-grid h4{font-family:var(--disp);font-size:.9rem;margin-bottom:14px;color:#FFB020}
+.ft-about p{font-size:13px;color:#D8C4B0;margin-top:10px;max-width:44ch}
+.ft-brand{display:flex;gap:12px;align-items:center}
+.ft-brand b{font-family:var(--disp);font-size:14px;line-height:1.4}
+.ft-links a{display:block;color:#D8C4B0;text-decoration:none;font-size:13.5px;padding:5px 0;transition:.15s}
+.ft-links a:hover{color:#FFB020;transform:translateX(4px)}
+.ft-nums a{display:flex;align-items:center;gap:10px;color:#F5E7D8;text-decoration:none;font-weight:800;font-size:14px;padding:6px 0}
+.ft-nums a b{font-family:var(--disp);color:#FF8A6B;font-size:17px;min-width:44px}
+.ft-nums a:hover b{color:#FFB020}
+.ft-bottom{position:relative;border-top:1px solid rgba(245,231,216,.15);padding-top:22px;font-size:12px;color:#B39A83;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+/* ============ АДАПТИВ ============ */
+@media (max-width:1120px){
+  .nav-links{display:none}
+  #burger{display:grid}
+  #mobilePanel{display:block}
+  .nav-act{margin-left:auto}
+  .nav-act .btn{display:none}
+}
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .emblem-zone{max-width:440px;margin:0 auto;width:100%}
+  .rules-grid{grid-template-columns:1fr}
+  .rules-side{position:static;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+  .rules-side .big-ic{margin:0}
+  .exit-demo{grid-column:1/-1;margin-top:4px}
+  .hz-grid,.el-grid,.ev-grid,.ck-grid{grid-template-columns:1fr}
+  .hz-panel{max-height:none}
+  .cpr{grid-template-columns:1fr}
+  .myths{grid-template-columns:repeat(2,1fr)}
+  .ck-side{position:static}
+}
+@media (max-width:760px){
+  section{padding:70px 0}
+  .rule-cards,.fa-grid,.ext-refs,.sim-opts{grid-template-columns:1fr}
+  .ap-grid{grid-template-columns:1fr}
+  .meter{grid-template-columns:1fr}
+  .gauge-box{max-width:230px;margin:0 auto}
+  .ft-grid{grid-template-columns:1fr;gap:28px}
+  .sos-grid{grid-template-columns:1fr}
+  .brand-txt small{max-width:170px}
+  .hz-stats{margin-left:0}
+  .wm{font-size:80px;top:20px}
+  .outlet-row{flex-direction:column;align-items:stretch}
+  #outletWrap{margin:0 auto}
+  .myths{grid-template-columns:1fr}
+  .myth,.myth-in{min-height:160px}
+  .fc3{left:-2%}.fc1{left:0}.fc2{right:-2%}
+  .quiz-card,.calc,.ext-sim,.cpr{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#rules">Перейти до змісту</a>
+
+<!-- ======= SVG СПРАЙТ ======= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1.2 3.2 4.5 5 4.5 8.7a4.5 4.5 0 0 1-9 0c0-2 1-3.6 2.1-4.8.2 1.6 1 2.6 1.9 2.6C10.6 7.4 11 5.2 12 3z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 13.5h5L9 22l8-11.5h-5L13 2z"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0V8zM12 16v5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.4c0 4.8-3.4 7.7-7 9.8-3.6-2.1-7-5-7-9.8V5.8L12 3z"/><path d="M9 12l2 2 4-4.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.9v2a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.2 2 2 0 0 1 3.1 1h2a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L6 9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M15 3h5v18h-5M3 12h11M10 8l4 4-4 4"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M9 9a3 3 0 0 1 6 0v10a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V9zM10 6h4M12 6V4M12 4H8L6 7"/><path d="M11.5 12h1"/></symbol>
+<symbol id="i-ext-co2" viewBox="0 0 24 24"><path d="M9 9a3 3 0 0 1 6 0v10a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V9zM10 6h4M12 6V4"/><path d="M14 6l7-3.5v7L14 6z"/></symbol>
+<symbol id="i-ext-foam" viewBox="0 0 24 24"><path d="M9 9a3 3 0 0 1 6 0v10a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V9zM10 6h4M12 6V4M12 4H8L6 7"/><circle cx="4.5" cy="10.5" r="1"/><circle cx="3" cy="13.5" r=".7"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3zM12 9.5v4.5M12 17.2v.3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.8-9.3-9.3A5 5 0 0 1 12 6.6a5 5 0 0 1 9.3 4.1C19.5 15.2 12 20 12 20z"/><path d="M6.5 12h3l1.4-2.4 2.4 4.8 1.4-2.4h3"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2M17.7 7.7A2.5 2.5 0 1 1 19.5 12H2"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9.5v3.5l2.5 2.5M9 2h6"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.8.6-1.5 1.3-1.5 2.1h-4c0-.8-.7-1.5-1.5-2.1A6 6 0 0 1 12 3z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v4h16v-4"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8L12 3z"/></symbol>
+<symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></g></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 5M22 9l-5 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 8h7M7 11h5M12 16v4M8 20h8"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 7v11M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="6.5" cy="10.5" r="1.5"/></symbol>
+<symbol id="i-kettle" viewBox="0 0 24 24"><path d="M8 3h8l1 4H7l1-4zM7 7h10l1.7 12a1.8 1.8 0 0 1-1.8 2H7.1a1.8 1.8 0 0 1-1.8-2L7 7zM17.5 9a3.5 3.5 0 0 1 0 7"/></symbol>
+<symbol id="i-heater" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M8 7v12M12 7v12M16 7v12M7 19v2M17 19v2"/></symbol>
+<symbol id="i-micro" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><rect x="6" y="9" width="8" height="6" rx="1"/><path d="M18 9v1M18 13v1"/></symbol>
+<symbol id="i-dryer" viewBox="0 0 24 24"><path d="M3 7a5 5 0 0 1 5-4h7a4 4 0 0 1 0 8H8a5 5 0 0 1-5-4zM10 11l-1.5 8h4L14 11M20 5h2M20 8h2"/></symbol>
+<symbol id="i-iron" viewBox="0 0 24 24"><path d="M3 17h18v-1c0-4.5-3.5-8-8-8H9c-4 0-6 4-6 9zM9 8V6h7M13 13h.01"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="9" rx="1.5"/><path d="M2 18h20l-2-4H4l-2 4z"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M9 21h6M12 17v4"/></symbol>
+<symbol id="i-charger" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M10 2h4M13 8l-2.5 4h3L11 16"/></symbol>
+<symbol id="i-pan" viewBox="0 0 24 24"><path d="M3 12h14v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-2zM17 12h5M8 4c0 1.2-1 1.3-1 2.5M12 3c0 1.2-1 1.3-1 2.5"/></symbol>
+<symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 4l4 2 4-2 5 4-3 3-1-1v10H7V10l-1 1-3-3 5-4z"/></symbol>
+<symbol id="i-projector" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M16 11h2M16 13h2M6 16v2M18 16v2"/></symbol>
+<symbol id="i-candle" viewBox="0 0 24 24"><rect x="9" y="10" width="6" height="11" rx="1"/><path d="M12 7c1.1-1 1.1-2.2 0-3.2-1.1 1-1.1 2.2 0 3.2zM12 7v3"/></symbol>
+<symbol id="i-detector" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v1.5M12 18.5V20M4 12h1.5M18.5 12H20"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5z"/><path d="M20 15H6a2 2 0 0 0-2 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/></symbol>
+<symbol id="i-lid" viewBox="0 0 24 24"><path d="M4 14a8 8 0 0 1 16 0H4zM12 6V4M2 17.5h20"/></symbol>
+<symbol id="i-cloth" viewBox="0 0 24 24"><path d="M4 5c4 2 12-2 16 0v14c-4-2-12 2-16 0V5zM4 12c4 2 12-2 16 0"/></symbol>
+<symbol id="i-valve" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 5v5M12 14v5M5 12h5M14 12h5"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><rect x="6" y="8" width="12" height="13" rx="3"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 13h6v5H9z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></symbol>
+<symbol id="i-batoff" viewBox="0 0 24 24"><rect x="3" y="8" width="15" height="8" rx="2"/><path d="M20 10.5v3M7 10l4 4M11 10l-4 4"/></symbol>
+</defs>
+</svg>
+
+<!-- ======= НАВІГАЦІЯ ======= -->
+<header id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#hero" aria-label="На початок сторінки">
+      <svg class="brand-mark" viewBox="0 0 64 70" aria-hidden="true">
+        <defs><linearGradient id="lg-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8442A"/><stop offset="1" stop-color="#B7290E"/></linearGradient></defs>
+        <path d="M32 3 59 13v20c0 17-11 27-27 33C16 60 5 50 5 33V13Z" fill="url(#lg-brand)"/>
+        <path d="M30 17c4 7 11 10 11 19a11 11 0 0 1-22 0c0-5 3-9 5.5-12 .5 3.5 2.2 5.5 4.2 5.5-1.2-5-.2-9 1.3-12.5z" fill="#FFB020"/>
+        <path d="M43 26 35 40h6l-4 14 12-17h-6l5-11z" fill="#E7EEFF" stroke="#fff" stroke-width="1.5"/>
+      </svg>
+      <span class="brand-txt">
+        <small>КЗ СОР «Шосткинський фаховий медичний коледж»</small>
+        <b>Пожежна та електробезпека</b>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Розділи сторінки">
+      <a href="#rules" data-spy="rules">Правила</a>
+      <a href="#hazard" data-spy="hazard">Тренажер</a>
+      <a href="#electro" data-spy="electro">Електро</a>
+      <a href="#extinguish" data-spy="extinguish">Вогнегасники</a>
+      <a href="#evacuation" data-spy="evacuation">Евакуація</a>
+      <a href="#firstaid" data-spy="firstaid">Допомога</a>
+    </nav>
+    <div class="nav-act">
+      <button id="sndBtn" aria-pressed="false" aria-label="Вимкнути звук" title="Звук: увімкнено">
+        <svg class="ic"><use id="sndIco" href="#i-sound"/></svg>
+      </button>
+      <a class="btn btn-fire btn-sm" href="#quiz"><svg class="ic ic-sm"><use href="#i-shield"/></svg>Пройти тест</a>
+      <button id="burger" aria-expanded="false" aria-controls="mobilePanel" aria-label="Меню">
+        <svg class="ic"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="progressBar" aria-hidden="true"></div>
+</header>
+<div id="mobilePanel">
+  <a href="#rules"><svg class="ic"><use href="#i-book"/></svg>Правила безпеки</a>
+  <a href="#hazard"><svg class="ic"><use href="#i-eye"/></svg>Тренажер «Знайди небезпеки»</a>
+  <a href="#electro"><svg class="ic"><use href="#i-bolt"/></svg>Електробезпека</a>
+  <a href="#extinguish"><svg class="ic"><use href="#i-ext"/></svg>Вогнегасники</a>
+  <a href="#evacuation"><svg class="ic"><use href="#i-exit"/></svg>Евакуація</a>
+  <a href="#firstaid"><svg class="ic"><use href="#i-heart"/></svg>Перша допомога</a>
+  <a href="#checklist"><svg class="ic"><use href="#i-check"/></svg>Пам'ятка готовності</a>
+  <a class="btn btn-fire" href="#quiz"><svg class="ic"><use href="#i-shield"/></svg>Пройти тест</a>
+</div>
+
+<main>
+<!-- ======= HERO ======= -->
+<section id="hero" style="padding-bottom:64px">
+  <div id="heroFx" aria-hidden="true"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-eyebrow"><svg class="ic ic-sm"><use href="#i-cross"/></svg>Для здобувачів освіти · навчальний інтерактивний урок</span>
+      <h1><span class="l1">Пожежна безпека</span><br><span class="l2">та електробезпека</span></h1>
+      <p class="hero-sub">у навчальних аудиторіях і в побуті</p>
+      <p class="hero-lead">Знаходь приховані небезпеки в аудиторії та гуртожитку, тренуй правильні дії при пожежі й електротравмі, приборкуй перевантажену розетку — і перевір себе у фінальному тесті. Медики знають ціну секундам.</p>
+      <div class="hero-cta">
+        <a class="btn btn-fire" href="#rules"><svg class="ic"><use href="#i-book"/></svg>Почати навчання</a>
+        <a class="btn btn-ghost" href="#quiz"><svg class="ic"><use href="#i-shield"/></svg>Одразу до тесту</a>
+      </div>
+      <div class="hero-chips">
+        <button class="hchip hchip-fire" data-sos><svg class="ic"><use href="#i-flame"/></svg><span><span class="n">101</span><small>пожежна охорона</small></span></button>
+        <button class="hchip hchip-volt" data-sos><svg class="ic"><use href="#i-phone"/></svg><span><span class="n">112</span><small>єдиний екстрений</small></span></button>
+        <span class="hchip hchip-cyan"><svg class="ic"><use href="#i-drop"/></svg><span><span class="n">20 хв</span><small>охолодження опіку</small></span></span>
+        <span class="hchip hchip-leaf"><svg class="ic"><use href="#i-heart"/></svg><span><span class="n">100–120</span><small>компресій/хв · СЛР</small></span></span>
+      </div>
+    </div>
+    <div class="emblem-zone">
+      <svg class="emblem" viewBox="0 0 380 430" role="img" aria-label="Емблема безпеки: щит із полум'ям, блискавкою та медичним хрестом">
+        <defs>
+          <linearGradient id="g-shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF1E2"/></linearGradient>
+          <linearGradient id="g-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8442A"/><stop offset=".55" stop-color="#FF8A00"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+          <linearGradient id="g-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB020"/><stop offset=".55" stop-color="#FF8A00"/><stop offset="1" stop-color="#E8442A"/></linearGradient>
+          <linearGradient id="g-bolt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E6BFF"/><stop offset="1" stop-color="#00A6C8"/></linearGradient>
+        </defs>
+        <circle class="spinRing" cx="190" cy="215" r="196" fill="none" stroke="#FFB020" stroke-width="2.5" stroke-dasharray="4 16" opacity=".7"/>
+        <path d="M190 22 338 72v138c0 88-60 148-148 188C102 358 42 298 42 210V72Z" fill="url(#g-shield)" stroke="url(#g-edge)" stroke-width="7"/>
+        <path d="M190 46 318 89v121c0 76-52 129-128 165C114 339 62 286 62 210V89Z" fill="none" stroke="#F0DFCE" stroke-width="2" stroke-dasharray="7 7"/>
+        <g class="flameAnim">
+          <path d="M186 118c17 34 54 51 54 96a60 60 0 0 1-120 0c0-25 14-42 27-56 2 20 13 29 23 29-9-27-3-50 16-69z" fill="url(#g-flame)"/>
+          <path d="M182 190c8 15 24 22 24 42a27 27 0 0 1-54 0c0-11 6-19 12-25 1 9 6 13 10 13-4-12-1-22 8-30z" fill="#FFE9C9" opacity=".9"/>
+        </g>
+        <path class="boltAnim" d="M252 142 208 240h30l-18 92 72-114h-33l20-76z" fill="url(#g-bolt)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="190" cy="342" r="31" fill="#fff" stroke="#F0DFCE" stroke-width="3"/>
+        <path d="M182 324h16v10h10v16h-10v10h-16v-10h-10v-16h10z" fill="#D92D20"/>
+        <circle class="twinkle" cx="86" cy="120" r="5" fill="#FFB020"/>
+        <circle class="twinkle t2" cx="306" cy="120" r="4" fill="#1E5EFF"/>
+        <circle class="twinkle t3" cx="318" cy="286" r="5" fill="#FF8A00"/>
+        <circle class="twinkle t2" cx="66" cy="272" r="4" fill="#00A6C8"/>
+      </svg>
+      <span class="fchip fc1"><svg class="ic"><use href="#i-flame"/></svg>101 · ДСНС</span>
+      <span class="fchip fc2"><svg class="ic"><use href="#i-bolt"/></svg>3520 Вт · ліміт 16А</span>
+      <span class="fchip fc3"><svg class="ic"><use href="#i-drop"/></svg>Опік → вода 20 хв</span>
+      <span class="fchip fc4"><svg class="ic"><use href="#i-heart"/></svg>СЛР · 110/хв</span>
+    </div>
+  </div>
+</section>
+
+<!-- біжучий рядок -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span><svg class="ic ic-sm"><use href="#i-exit"/></svg>Евакуаційний вихід завжди вільний</span>
+    <span><svg class="ic ic-sm"><use href="#i-drop"/></svg>Вода + струм = смертельно</span>
+    <span><svg class="ic ic-sm"><use href="#i-phone"/></svg>101 — пожежно-рятувальна служба</span>
+    <span><svg class="ic ic-sm"><use href="#i-pan"/></svg>Палаючу олію водою не гасять</span>
+    <span><svg class="ic ic-sm"><use href="#i-heart"/></svg>Опік — 20 хв під прохолодною водою</span>
+    <span><svg class="ic ic-sm"><use href="#i-alert"/></svg>Ліфт під час пожежі — пастка</span>
+    <span><svg class="ic ic-sm"><use href="#i-cross"/></svg>СЛР: 100–120 компресій за хвилину</span>
+    <span><svg class="ic ic-sm"><use href="#i-charger"/></svg>Зарядка телефона — не в ліжку</span>
+  </div>
+</div>
+
+<!-- ======= 01 ПРАВИЛА ======= -->
+<section id="rules">
+  <span class="wm" aria-hidden="true">01</span>
+  <div class="wrap">
+    <div class="rules-grid">
+      <aside class="rules-side reveal">
+        <div class="big-ic"><svg class="ic"><use href="#i-shield"/></svg></div>
+        <div>
+          <span class="kicker">Розділ 01 · Правила</span>
+          <h3>Спочатку — правила, що рятують</h3>
+          <p>Більшість пожеж в аудиторіях і гуртожитках починається з дрібниць: забутої праски, «гірлянди» з трійників, коробки біля запасного виходу. Прочитай дві колонки — і навчися помічати це раніше за вогонь.</p>
+        </div>
+        <div class="exit-demo"><svg class="ic ic-lg"><use href="#i-exit"/></svg>ВИХІД · EXIT →</div>
+      </aside>
+      <div>
+        <div class="rules-group reveal">
+          <h4><svg class="ic"><use href="#i-board"/></svg>У навчальній аудиторії</h4>
+          <div class="rule-cards">
+            <article class="card rule" style="--rc:var(--leaf-deep);--rb:var(--leaf-soft)"><div class="r-ic"><svg class="ic ic-lg"><use href="#i-exit"/></svg></div><h5>Знай план евакуації <span class="tag tag-req">обов'язково</span></h5><p>Перевір, де найближчий вихід і запасний шлях із поверху. Під час сигналу кожна секунда на рахунку.</p></article>
+            <article class="card rule" style="--rc:var(--danger-deep);--rb:var(--danger-soft)"><div class="r-ic"><svg class="ic ic-lg"><use href="#i-box"/></svg></div><h5>Вільні проходи й двері <span class="tag tag-ban">заборонено</span></h5><p>Сумки, коробки та меблі не повинні перекривати двері й проходи між рядами — у диму їх не побачиш.</p></article>
+            <article class="card rule" style="--rc:var(--volt-deep);--rb:var(--volt-soft)"><div class="r-ic"><svg class="ic ic-lg"><use href="#i-plug"/></svg></div><h5>Без «гірлянд» із трійників <span class="tag tag-warn">увага</span></h5><p>Не вмикай кілька потужних приладів в один подовжувач: перегрів ізоляції — класична причина загоряння.</p></article>
+            <article class="card rule" style="--rc:var(--amber-deep);--rb:var(--amber-soft)"><div class="r-ic"><svg class="ic ic-lg"><use href="#i-spark"/></svg></div><h5>Пошкоджене — не використовуй <span class="tag tag-warn">увага</span></h5><p>Іскри, запах паленого, гаряча вилка чи тріснутий кабель — знеструм прилад і повідом викладача.</p></article>
+            <article class="card rule" style="--rc:var(--danger-deep);--rb:var(--danger-soft)"><div class="r-ic"><svg class="ic ic-lg"><use href="#i-flame"/></svg></div><h5>Жодного відкритого вогню <span class="tag tag-ban">заборонено</span></h5><p>Свічки, запальнички та піротехніка в аудиторіях заборонені. Навіть «на хвилинку» й «просто подивитись».</p></article>
+            <article class="card rule" style="--rc:var(--fire-deep);--rb:var(--fire-soft)"><div class="r-ic"><svg class="ic ic-lg"><use href="#i-ext"/></svg></div><h5>Вогнегасник — знати де <span class="tag tag-req">обов'язково</span></h5><p>Запам'ятай розташування вогнегасника та кнопки пожежної сигналізації на своєму поверсі.</p></article>
+          </div>
+        </div>
+        <div class="rules-group reveal">
+          <h4><svg class="ic"><use href="#i-bed"/></svg>У побуті та гуртожитку</h4>
+          <div class="rule-cards">
+            <article class="card rule" style="--rc:var(--volt-deep);--rb:var(--volt-soft)"><div class="r-ic"><svg class="ic ic-lg"><use href="#i-charger"/></svg></div><h5>Зарядка — не в ліжку <span class="tag tag-ban">заборонено</span></h5><p>Телефон і павербанк заряджай на твердій поверхні. Під подушкою акумулятор перегрівається без тепловідводу.</p></article>
+            <article class="card rule" style="--rc:var(--fire-deep);--rb:var(--fire-soft)"><div class="r-ic"><svg class="ic ic-lg"><use href="#i-pan"/></svg></div><h5>Плита — лише під наглядом <span class="tag tag-req">обов'язково</span></h5><p>Готуєш — будь поруч. Олія спалахує за хвилини, а вода на палаючій олії перетворюється на вогняний фонтан.</p></article>
+            <article class="card rule" style="--rc:var(--amber-deep);--rb:var(--amber-soft)"><div class="r-ic"><svg class="ic ic-lg"><use href="#i-heater"/></svg></div><h5>Обігрівач — на відстані <span class="tag tag-warn">увага</span></h5><p>Мінімум 0,5 м від штор, ліжка й одягу. Не суши речі на обігрівачі та не залишай його на ніч.</p></article>
+            <article class="card rule" style="--rc:var(--danger-deep);--rb:var(--danger-soft)"><div class="r-ic"><svg class="ic ic-lg"><use href="#i-iron"/></svg></div><h5>Праску вимкни одразу <span class="tag tag-req">обов'язково</span></h5><p>Забута праска — одна з найчастіших причин побутових пожеж. Вийми вилку з розетки, щойно закінчив прасування.</p></article>
+            <article class="card rule" style="--rc:var(--danger-deep);--rb:var(--danger-soft)"><div class="r-ic"><svg class="ic ic-lg"><use href="#i-candle"/></svg></div><h5>Свічки та куріння <span class="tag tag-ban">заборонено</span></h5><p>Свічка біля штор і сигарета в ліжку — класика трагедій гуртожитків. У кімнаті краще взагалі без них.</p></article>
+            <article class="card rule" style="--rc:var(--leaf-deep);--rb:var(--leaf-soft)"><div class="r-ic"><svg class="ic ic-lg"><use href="#i-detector"/></svg></div><h5>Датчик диму — нічний вартовий <span class="tag tag-req">обов'язково</span></h5><p>Перевіряй батарейку щомісяця кнопкою TEST. Датчик розбудить раніше, ніж вогонь дістане ліжка.</p></article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 02 ТРЕНАЖЕР ======= -->
+<section id="hazard">
+  <span class="wm" aria-hidden="true">02</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker"><svg class="ic ic-sm"><use href="#i-eye"/></svg>Розділ 02 · Інтерактивний тренажер</span>
+      <h2>Знайди 6 небезпек на сцені</h2>
+      <p>Клікай на те, що порушує правила безпеки. Хибні кліки та підказки знімають бали — тренуй уважність, як під час реальної перевірки приміщення.</p>
+    </div>
+    <div class="hz-toolbar reveal">
+      <div class="tabs" role="tablist" aria-label="Сцени тренажера">
+        <button class="tab" role="tab" id="tabClass" data-scene="class" aria-selected="true"><svg class="ic ic-sm"><use href="#i-board"/></svg>Аудиторія</button>
+        <button class="tab" role="tab" id="tabDorm" data-scene="dorm" aria-selected="false"><svg class="ic ic-sm"><use href="#i-bed"/></svg>Гуртожиток</button>
+      </div>
+      <div class="hz-stats">
+        <span class="pill"><svg class="ic ic-sm" style="color:var(--leaf)"><use href="#i-check"/></svg><b id="hzFound">0/6</b></span>
+        <span class="pill"><svg class="ic ic-sm" style="color:var(--volt)"><use href="#i-timer"/></svg><b id="hzTime">00:00</b></span>
+        <span class="pill" title="Хибні кліки"><svg class="ic ic-sm" style="color:var(--danger)"><use href="#i-x"/></svg><b id="hzWrong">0</b></span>
+        <span class="pill" title="Рахунок"><svg class="ic ic-sm" style="color:var(--amber)"><use href="#i-star"/></svg><b id="hzScore">0</b></span>
+        <span class="pill" title="Рекорд сцени"><svg class="ic ic-sm" style="color:var(--grape)"><use href="#i-shield"/></svg>рекорд <b id="hzBest">0</b></span>
+      </div>
+      <button class="btn btn-soft btn-sm" id="hintBtn"><svg class="ic ic-sm"><use href="#i-bulb"/></svg>Підказка · <span id="hintCount">3</span></button>
+      <button class="btn btn-ghost btn-sm" id="hzReset"><svg class="ic ic-sm"><use href="#i-refresh"/></svg>Скинути</button>
+    </div>
+    <div class="hz-grid">
+      <div>
+        <!-- СЦЕНА: АУДИТОРІЯ -->
+        <div class="card scene-wrap reveal" id="wrapClass">
+          <svg class="scene" id="svgClass" viewBox="0 0 960 540" role="img" aria-label="Ілюстрація навчальної аудиторії з прихованими небезпеками">
+            <defs>
+              <linearGradient id="sky-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE8FF"/><stop offset="1" stop-color="#EAF6FF"/></linearGradient>
+            </defs>
+            <rect width="960" height="400" fill="#FAEDDD"/>
+            <rect y="396" width="960" height="6" fill="#E0C8A8"/>
+            <rect y="402" width="960" height="138" fill="#EFDCC3"/>
+            <path d="M0 450h960M0 500h960" stroke="#E4CBA8" stroke-width="2"/>
+            <rect x="430" y="0" width="100" height="14" rx="4" fill="#F6E7D2" stroke="#E0C8A8"/>
+            <ellipse cx="480" cy="26" rx="70" ry="14" fill="#FFE9C9" opacity=".5"/>
+            <!-- вікно -->
+            <rect x="66" y="56" width="198" height="178" rx="8" fill="#fff" stroke="#E7D3BF" stroke-width="4"/>
+            <rect x="78" y="68" width="174" height="154" fill="url(#sky-c)"/>
+            <path d="M165 68v154M78 145h174" stroke="#fff" stroke-width="7"/>
+            <circle cx="120" cy="105" r="17" fill="#FFD98F"/>
+            <path d="M60 50c14 40 8 150 16 192l-26 4V50z" fill="#FFD9A8"/>
+            <!-- обігрівач + папір (НЕБЕЗПЕКА) -->
+            <g class="hz" data-h="heater" tabindex="0" role="button" aria-label="Перевірити: обігрівач під вікном">
+              <rect x="95" y="272" width="150" height="74" rx="9" fill="#FFF" stroke="#D8C6B2" stroke-width="3"/>
+              <path d="M120 276v66M145 276v66M170 276v66M195 276v66M220 276v66" stroke="#E7D8C4" stroke-width="6"/>
+              <rect x="103" y="346" width="12" height="12" fill="#C9B295"/><rect x="225" y="346" width="12" height="12" fill="#C9B295"/>
+              <circle cx="252" cy="284" r="6" fill="#D92D20"/>
+              <g transform="rotate(-8 165 262)"><rect x="130" y="248" width="62" height="24" fill="#FFF" stroke="#D8C6B2" stroke-width="2"/><path d="M138 256h46M138 262h38" stroke="#B9C6D2" stroke-width="2"/></g>
+              <g transform="rotate(6 200 258)"><rect x="176" y="242" width="56" height="26" fill="#FFF6E3" stroke="#D8C6B2" stroke-width="2"/><path d="M184 250h40M184 257h30" stroke="#C9B295" stroke-width="2"/></g>
+              <g class="heatwave" stroke="#FF8A00" stroke-width="3" fill="none" stroke-linecap="round">
+                <path d="M140 236c3-6-3-9 0-15"/><path d="M170 232c3-6-3-9 0-15"/><path d="M205 236c3-6-3-9 0-15"/>
+              </g>
+              <rect class="hz-hit" x="86" y="212" width="180" height="150" rx="16"/>
+              <circle class="hz-ring" cx="172" cy="288" r="82"/>
+              <g class="hz-badge" transform="translate(232,230)"><circle r="12"/><path d="M-5 0l3.5 3.5L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            </g>
+            <!-- дошка -->
+            <rect x="340" y="70" width="280" height="150" rx="10" fill="#2E6B52" stroke="#24523F" stroke-width="5"/>
+            <text x="372" y="132" font-family="Unbounded, sans-serif" font-size="36" font-weight="700" fill="#EAF6EF">БЖД</text>
+            <path d="M372 150h120M372 172h80" stroke="#9CC7AF" stroke-width="4" stroke-linecap="round"/>
+            <text x="530" y="196" font-family="Inter, sans-serif" font-size="22" font-weight="800" fill="#FFD98F">101</text>
+            <rect x="360" y="222" width="240" height="10" rx="4" fill="#C98F45"/>
+            <!-- постер і годинник -->
+            <rect x="648" y="80" width="72" height="92" rx="8" fill="#FFF" stroke="#E7D3BF" stroke-width="3"/>
+            <path d="M684 96c4 8 12 11 12 21a12 12 0 0 1-24 0c0-6 4-9 6-13 .5 4 3 6 5 6-1-6 0-10 1-14z" fill="#E8442A"/>
+            <text x="666" y="160" font-family="Unbounded, sans-serif" font-size="20" font-weight="800" fill="#B7290E">101</text>
+            <circle cx="315" cy="46" r="21" fill="#FFF" stroke="#E7D3BF" stroke-width="3"/>
+            <path d="M315 46V33M315 46l9 5" stroke="#6B5A4A" stroke-width="3" stroke-linecap="round"/>
+            <!-- двері + ВИХІД -->
+            <rect x="778" y="58" width="104" height="30" rx="7" fill="#149A52"/>
+            <text x="792" y="79" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#fff">ВИХІД →</text>
+            <rect x="770" y="95" width="120" height="307" rx="6" fill="#E9B36B" stroke="#C98F45" stroke-width="4"/>
+            <rect x="784" y="112" width="92" height="120" rx="4" fill="#F2C685" opacity=".7"/>
+            <circle cx="786" cy="258" r="6" fill="#6B5A4A"/>
+            <!-- коробки біля виходу (НЕБЕЗПЕКА) -->
+            <g class="hz" data-h="exit" tabindex="0" role="button" aria-label="Перевірити: коробки біля дверей">
+              <rect x="742" y="332" width="94" height="70" fill="#D9A05B" stroke="#B27B36" stroke-width="3"/>
+              <path d="M742 352h94M789 332v20" stroke="#B27B36" stroke-width="3"/>
+              <rect x="806" y="296" width="84" height="62" fill="#E3B36F" stroke="#B27B36" stroke-width="3"/>
+              <path d="M806 314h84" stroke="#B27B36" stroke-width="3"/>
+              <rect x="756" y="272" width="70" height="58" fill="#EDC287" stroke="#B27B36" stroke-width="3"/>
+              <path d="M756 290h70M791 272v18" stroke="#B27B36" stroke-width="3"/>
+              <rect class="hz-hit" x="728" y="258" width="176" height="152" rx="16"/>
+              <circle class="hz-ring" cx="816" cy="336" r="84"/>
+              <g class="hz-badge" transform="translate(876,276)"><circle r="12"/><path d="M-5 0l3.5 3.5L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            </g>
+            <!-- вогнегасник прострочений (НЕБЕЗПЕКА) -->
+            <g class="hz" data-h="ext" tabindex="0" role="button" aria-label="Перевірити: вогнегасник на стіні">
+              <rect x="700" y="166" width="46" height="10" rx="3" fill="#C9B295"/>
+              <rect x="706" y="176" width="34" height="76" rx="11" fill="#D92D20" stroke="#A61B12" stroke-width="3"/>
+              <path d="M714 176v-8h16v8M714 168h-10l-6 8" stroke="#6B5A4A" stroke-width="3" fill="none"/>
+              <circle cx="723" cy="190" r="8" fill="#FFF" stroke="#6B5A4A" stroke-width="2"/>
+              <path d="M723 190l5-4" stroke="#D92D20" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M717 184a8 8 0 0 1 5-2" stroke="#D92D20" stroke-width="3" fill="none"/>
+              <text x="712" y="228" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#fff">ОП-5</text>
+              <g transform="rotate(12 748 218)"><rect x="738" y="208" width="26" height="20" rx="4" fill="#FFB020" stroke="#9A5B00" stroke-width="2"/><text x="747" y="223" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#7A2E0E">!</text></g>
+              <rect class="hz-hit" x="688" y="148" width="86" height="118" rx="16"/>
+              <circle class="hz-ring" cx="726" cy="208" r="60"/>
+              <g class="hz-badge" transform="translate(768,166)"><circle r="12"/><path d="M-5 0l3.5 3.5L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            </g>
+            <!-- стіл викладача з техникою -->
+            <rect x="70" y="352" width="235" height="18" rx="5" fill="#C98F45"/>
+            <rect x="82" y="370" width="14" height="100" fill="#B27B36"/><rect x="280" y="370" width="14" height="100" fill="#B27B36"/>
+            <rect x="118" y="288" width="112" height="64" rx="6" fill="#22303C" stroke="#16202A" stroke-width="3"/>
+            <rect x="126" y="296" width="96" height="48" rx="3" fill="#9FD8FF"/>
+            <path d="M134 308h56M134 318h40M134 328h64" stroke="#E8F6FF" stroke-width="4" stroke-linecap="round"/>
+            <rect x="164" y="340" width="20" height="12" fill="#16202A"/>
+            <rect x="246" y="304" width="42" height="48" rx="5" fill="#3A4754" stroke="#22303C" stroke-width="2"/>
+            <circle cx="267" cy="316" r="4" fill="#2FBF6B"/>
+            <path d="M252 330h30M252 338h30" stroke="#22303C" stroke-width="3"/>
+            <!-- подовжувач (НЕБЕЗПЕКА) -->
+            <g class="hz" data-h="strip" tabindex="0" role="button" aria-label="Перевірити: подовжувач на підлозі">
+              <path d="M140 470C130 430 140 400 160 352M170 470C170 430 185 400 210 352M204 470C214 430 235 390 250 352M238 470C260 440 268 400 268 356M262 470C300 450 320 430 330 400" stroke="#6B5A4A" stroke-width="3" fill="none"/>
+              <rect x="118" y="468" width="156" height="28" rx="9" fill="#FFF" stroke="#D8C6B2" stroke-width="3"/>
+              <circle cx="140" cy="482" r="6.5" fill="#FBEFE3" stroke="#B9A48C" stroke-width="2"/>
+              <circle cx="168" cy="482" r="6.5" fill="#FBEFE3" stroke="#B9A48C" stroke-width="2"/>
+              <circle cx="196" cy="482" r="6.5" fill="#FBEFE3" stroke="#B9A48C" stroke-width="2"/>
+              <circle cx="224" cy="482" r="6.5" fill="#FBEFE3" stroke="#B9A48C" stroke-width="2"/>
+              <circle cx="252" cy="482" r="6.5" fill="#FBEFE3" stroke="#B9A48C" stroke-width="2"/>
+              <rect x="132" y="462" width="16" height="10" rx="3" fill="#3A4754"/><rect x="160" y="462" width="16" height="10" rx="3" fill="#3A4754"/><rect x="188" y="462" width="16" height="10" rx="3" fill="#3A4754"/><rect x="216" y="462" width="16" height="10" rx="3" fill="#3A4754"/><rect x="244" y="462" width="16" height="10" rx="3" fill="#3A4754"/>
+              <g class="heatwave" stroke="#FF8A00" stroke-width="3" fill="none" stroke-linecap="round">
+                <path d="M160 452c3-6-3-9 0-15"/><path d="M200 450c3-6-3-9 0-15"/><path d="M240 452c3-6-3-9 0-15"/>
+              </g>
+              <rect class="hz-hit" x="104" y="436" width="188" height="76" rx="16"/>
+              <circle class="hz-ring" cx="196" cy="478" r="84"/>
+              <g class="hz-badge" transform="translate(258,420)"><circle r="12"/><path d="M-5 0l3.5 3.5L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            </g>
+            <!-- пошкоджений кабель (НЕБЕЗПЕКА) -->
+            <g class="hz" data-h="cord" tabindex="0" role="button" aria-label="Перевірити: кабель на підлозі">
+              <path d="M292 372C320 392 330 408 344 418" stroke="#6B5A4A" stroke-width="4" fill="none"/>
+              <path d="M382 430C400 440 416 446 436 448" stroke="#6B5A4A" stroke-width="4" fill="none"/>
+              <path d="M344 418l8-4 6 8 8-6 6 8 10-2" stroke="#E8A13C" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <g class="sparkle" stroke="#FFB020" stroke-width="3" stroke-linecap="round">
+                <path d="M362 398v-10M376 402l8-8M348 402l-8-8M362 438v8"/>
+              </g>
+              <rect class="hz-hit" x="316" y="382" width="120" height="80" rx="16"/>
+              <circle class="hz-ring" cx="368" cy="420" r="56"/>
+              <g class="hz-badge" transform="translate(408,382)"><circle r="12"/><path d="M-5 0l3.5 3.5L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            </g>
+            <!-- парти -->
+            <rect x="430" y="380" width="130" height="14" rx="4" fill="#C98F45"/>
+            <rect x="440" y="394" width="10" height="76" fill="#B27B36"/><rect x="540" y="394" width="10" height="76" fill="#B27B36"/>
+            <rect x="448" y="366" width="44" height="12" rx="2" fill="#FFF" stroke="#D8C6B2" stroke-width="2"/>
+            <rect x="600" y="380" width="130" height="14" rx="4" fill="#C98F45"/>
+            <rect x="610" y="394" width="10" height="76" fill="#B27B36"/><rect x="710" y="394" width="10" height="76" fill="#B27B36"/>
+            <rect x="640" y="366" width="44" height="12" rx="2" fill="#E7EEFF" stroke="#B9CBF2" stroke-width="2"/>
+            <!-- рюкзак у проході (НЕБЕЗПЕКА) -->
+            <g class="hz" data-h="bag" tabindex="0" role="button" aria-label="Перевірити: рюкзак між партами">
+              <path d="M552 442c0-8 6-14 14-14s14 6 14 14" fill="none" stroke="#0B3EBF" stroke-width="5"/>
+              <rect x="540" y="440" width="52" height="58" rx="14" fill="#1E5EFF" stroke="#0B3EBF" stroke-width="3"/>
+              <rect x="550" y="464" width="32" height="24" rx="8" fill="#5C8DFF"/>
+              <path d="M550 452h32" stroke="#0B3EBF" stroke-width="3"/>
+              <rect class="hz-hit" x="524" y="414" width="86" height="96" rx="16"/>
+              <circle class="hz-ring" cx="566" cy="466" r="52"/>
+              <g class="hz-badge" transform="translate(602,430)"><circle r="12"/><path d="M-5 0l3.5 3.5L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            </g>
+            <g id="fxClass"></g>
+          </svg>
+          <div class="scene-cap"><svg class="ic ic-sm"><use href="#i-eye"/></svg>Аудиторія після занять. Клікай на порушення правил безпеки.</div>
+          <div class="scene-ov" id="ovClass" hidden></div>
+        </div>
+        <!-- СЦЕНА: ГУРТОЖИТОК -->
+        <div class="card scene-wrap reveal" id="wrapDorm" hidden>
+          <svg class="scene" id="svgDorm" viewBox="0 0 960 540" role="img" aria-label="Ілюстрація кімнати гуртожитку з прихованими небезпеками">
+            <defs>
+              <linearGradient id="wall-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E7F5"/><stop offset="1" stop-color="#F9EFE2"/>
+              </linearGradient>
+              <linearGradient id="sky-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2A5E"/><stop offset="1" stop-color="#3E5AA8"/></linearGradient>
+            </defs>
+            <rect width="960" height="400" fill="url(#wall-d)"/>
+            <rect y="396" width="960" height="6" fill="#E0C8A8"/>
+            <rect y="402" width="960" height="138" fill="#EAD6BE"/>
+            <path d="M0 452h960M0 502h960" stroke="#DEC5A4" stroke-width="2"/>
+            <ellipse cx="430" cy="500" rx="190" ry="26" fill="#F3C98B" opacity=".65"/>
+            <ellipse cx="430" cy="500" rx="150" ry="19" fill="none" stroke="#E0A85C" stroke-width="3" opacity=".6"/>
+            <!-- гірлянда (декор) -->
+            <path d="M30 30C180 70 420 66 560 34" stroke="#B9A48C" stroke-width="2.5" fill="none"/>
+            <circle class="twinkle" cx="110" cy="48" r="5" fill="#FFB020"/><circle class="twinkle t2" cx="220" cy="58" r="5" fill="#1E5EFF"/><circle class="twinkle t3" cx="330" cy="60" r="5" fill="#00A6C8"/><circle class="twinkle" cx="450" cy="52" r="5" fill="#E8442A"/>
+            <!-- поличка -->
+            <rect x="60" y="96" width="190" height="12" rx="4" fill="#C98F45"/>
+            <rect x="76" y="62" width="16" height="34" fill="#E8442A"/><rect x="96" y="56" width="16" height="40" fill="#1E5EFF"/><rect x="116" y="66" width="14" height="30" fill="#FFB020"/><rect x="134" y="60" width="16" height="36" fill="#149A52"/>
+            <rect x="168" y="70" width="52" height="26" rx="4" fill="#FFF" stroke="#E7D3BF" stroke-width="2"/>
+            <path d="M188 76h12v6h6v8h-6v6h-12v-6h-6v-8h6z" fill="#D92D20" transform="scale(.8) translate(46 18)"/>
+            <!-- постер 103 -->
+            <rect x="292" y="86" width="72" height="92" rx="8" fill="#FFF" stroke="#E7D3BF" stroke-width="3"/>
+            <path d="M320 100h16v12h12v16h-12v12h-16v-12h-12v-16h12z" fill="#D92D20"/>
+            <text x="308" y="166" font-family="Unbounded, sans-serif" font-size="19" font-weight="800" fill="#A61B12">103</text>
+            <!-- двері -->
+            <rect x="560" y="92" width="104" height="240" rx="6" fill="#E9B36B" stroke="#C98F45" stroke-width="4"/>
+            <rect x="574" y="108" width="76" height="96" rx="4" fill="#F2C685" opacity=".7"/>
+            <circle cx="576" cy="216" r="5" fill="#6B5A4A"/>
+            <!-- датчик диму без батарейки (НЕБЕЗПЕКА) -->
+            <g class="hz" data-h="detector" tabindex="0" role="button" aria-label="Перевірити: димовий датчик на стелі">
+              <circle cx="430" cy="42" r="21" fill="#FFF" stroke="#D8C6B2" stroke-width="3"/>
+              <circle cx="430" cy="42" r="8" fill="#FBEFE3" stroke="#B9A48C" stroke-width="2"/>
+              <path d="M414 56a21 21 0 0 0 10 6" stroke="#B9A48C" stroke-width="3" fill="none" stroke-dasharray="4 4"/>
+              <path d="M448 52l14 10" stroke="#B9A48C" stroke-width="3"/>
+              <g transform="translate(462 56)"><rect x="0" y="0" width="26" height="14" rx="3" fill="#FFF" stroke="#D92D20" stroke-width="2.5"/><path d="M6 4l6 6M12 4l-6 6" stroke="#D92D20" stroke-width="2.5" stroke-linecap="round"/><rect x="26" y="4" width="3" height="6" fill="#D92D20"/></g>
+              <text x="404" y="84" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#A61B12">без батарейки!</text>
+              <rect class="hz-hit" x="394" y="12" width="100" height="80" rx="16"/>
+              <circle class="hz-ring" cx="438" cy="46" r="48"/>
+              <g class="hz-badge" transform="translate(472,14)"><circle r="12"/><path d="M-5 0l3.5 3.5L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            </g>
+            <!-- вікно нічне -->
+            <rect x="688" y="52" width="196" height="192" rx="8" fill="#fff" stroke="#E7D3BF" stroke-width="4"/>
+            <rect x="700" y="64" width="172" height="168" fill="url(#sky-d)"/>
+            <path d="M786 64v168M700 148h172" stroke="#fff" stroke-width="7"/>
+            <circle cx="748" cy="104" r="17" fill="#FFE9A8"/>
+            <circle cx="741" cy="99" r="14" fill="#2A3B76" opacity=".55"/>
+            <circle class="twinkle" cx="836" cy="90" r="2.5" fill="#FFF"/><circle class="twinkle t2" cx="852" cy="120" r="2" fill="#FFF"/><circle class="twinkle t3" cx="716" cy="190" r="2" fill="#FFF"/>
+            <!-- обігрівач -->
+            <rect x="700" y="272" width="160" height="72" rx="9" fill="#FFF" stroke="#D8C6B2" stroke-width="3"/>
+            <path d="M726 276v64M752 276v64M778 276v64M804 276v64M830 276v64" stroke="#E7D8C4" stroke-width="6"/>
+            <rect x="708" y="344" width="12" height="12" fill="#C9B295"/><rect x="840" y="344" width="12" height="12" fill="#C9B295"/>
+            <!-- штора біля обігрівача (НЕБЕЗПЕКА) -->
+            <g class="hz" data-h="curtain" tabindex="0" role="button" aria-label="Перевірити: штора біля вікна">
+              <path d="M672 44h224" stroke="#B27B36" stroke-width="6" stroke-linecap="round"/>
+              <path d="M676 48c22 60 6 140 18 236 8 34-6 44-22 46-12-60 4-190-14-282z" fill="#FFD9A8" stroke="#E8B36B" stroke-width="3"/>
+              <path d="M684 90c6 60-2 130 4 190M694 70c8 70 0 160 6 226" stroke="#E8B36B" stroke-width="2.5" fill="none"/>
+              <path d="M676 296c10 14 26 16 38 8l-4-30c-12 6-24 4-34-6z" fill="#FFD9A8" stroke="#E8B36B" stroke-width="3"/>
+              <g class="heatwave" stroke="#FF8A00" stroke-width="3" fill="none" stroke-linecap="round">
+                <path d="M700 262c3-6-3-9 0-15"/><path d="M716 258c3-6-3-9 0-15"/><path d="M686 256c3-6-3-9 0-15"/>
+              </g>
+              <rect class="hz-hit" x="660" y="188" width="96" height="176" rx="16"/>
+              <circle class="hz-ring" cx="706" cy="276" r="78"/>
+              <g class="hz-badge" transform="translate(760,222)"><circle r="12"/><path d="M-5 0l3.5 3.5L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            </g>
+            <!-- ліжко + телефон під подушкою (НЕБЕЗПЕКА) -->
+            <rect x="52" y="330" width="316" height="112" rx="12" fill="#C98F45" stroke="#B27B36" stroke-width="3"/>
+            <rect x="60" y="308" width="300" height="56" rx="10" fill="#FFF"/>
+            <rect x="150" y="314" width="206" height="72" rx="10" fill="#2AA8A0"/>
+            <path d="M150 336h206M186 314v72" stroke="#1F8A83" stroke-width="3"/>
+            <g class="hz" data-h="phone" tabindex="0" role="button" aria-label="Перевірити: подушка на ліжку">
+              <rect x="68" y="298" width="98" height="44" rx="13" fill="#FFF7EA" stroke="#E0C8A8" stroke-width="3"/>
+              <rect x="134" y="316" width="36" height="19" rx="4" fill="#22303C"/>
+              <rect x="138" y="320" width="20" height="11" rx="2" fill="#9FD8FF"/>
+              <path d="M170 326C210 340 230 380 200 420 170 448 90 440 46 420 30 400 28 320 34 262" stroke="#6B5A4A" stroke-width="3" fill="none"/>
+              <rect x="24" y="240" width="26" height="34" rx="6" fill="#FFF" stroke="#D8C6B2" stroke-width="3"/>
+              <circle cx="37" cy="252" r="3" fill="#6B5A4A"/><circle cx="37" cy="264" r="3" fill="#6B5A4A"/>
+              <rect x="31" y="258" width="12" height="10" rx="3" fill="#3A4754"/>
+              <g class="heatwave" stroke="#FF8A00" stroke-width="3" fill="none" stroke-linecap="round">
+                <path d="M96 288c3-6-3-9 0-15"/><path d="M120 284c3-6-3-9 0-15"/><path d="M146 288c3-6-3-9 0-15"/>
+              </g>
+              <rect class="hz-hit" x="56" y="266" width="132" height="86" rx="16"/>
+              <circle class="hz-ring" cx="122" cy="312" r="64"/>
+              <g class="hz-badge" transform="translate(168,268)"><circle r="12"/><path d="M-5 0l3.5 3.5L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            </g>
+            <!-- тумбочка + свічка (НЕБЕЗПЕКА) -->
+            <rect x="382" y="362" width="72" height="80" rx="6" fill="#D9A05B" stroke="#B27B36" stroke-width="3"/>
+            <path d="M382 392h72" stroke="#B27B36" stroke-width="3"/><circle cx="418" cy="378" r="4" fill="#6B5A4A"/>
+            <g class="hz" data-h="candle" tabindex="0" role="button" aria-label="Перевірити: свічка на тумбочці">
+              <rect x="404" y="322" width="17" height="40" rx="3" fill="#FFE9C9" stroke="#E0C8A8" stroke-width="2.5"/>
+              <path d="M412 322v-6" stroke="#6B5A4A" stroke-width="2.5"/>
+              <circle cx="412" cy="306" r="12" fill="#FFB020" opacity=".3"/>
+              <path class="flicker" d="M412 316c5-5 5-11 0-16-5 5-5 11 0 16z" fill="#FF8A00"/>
+              <rect x="428" y="344" width="22" height="18" rx="2" fill="#E7EEFF" stroke="#B9CBF2" stroke-width="2"/>
+              <rect class="hz-hit" x="386" y="284" width="72" height="86" rx="16"/>
+              <circle class="hz-ring" cx="416" cy="330" r="50"/>
+              <g class="hz-badge" transform="translate(452,296)"><circle r="12"/><path d="M-5 0l3.5 3.5L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            </g>
+            <!-- попільничка (НЕБЕЗПЕКА) -->
+            <g class="hz" data-h="smoke" tabindex="0" role="button" aria-label="Перевірити: попільничка на підлозі">
+              <ellipse cx="492" cy="486" rx="27" ry="9" fill="#9AA3AD" stroke="#7B8794" stroke-width="2.5"/>
+              <ellipse cx="492" cy="482" rx="20" ry="6" fill="#7B8794"/>
+              <g transform="rotate(-14 496 476)"><rect x="480" y="472" width="34" height="7" rx="3" fill="#FFF" stroke="#D8C6B2" stroke-width="1.5"/><rect x="508" y="472" width="7" height="7" rx="2" fill="#E8442A"/></g>
+              <g class="smokeRise" stroke="#9AA3AD" stroke-width="3" fill="none" stroke-linecap="round">
+                <path d="M514 462c4-8-4-12 0-20"/><path d="M522 452c4-8-4-12 0-20"/>
+              </g>
+              <rect class="hz-hit" x="452" y="432" width="92" height="76" rx="16"/>
+              <circle class="hz-ring" cx="496" cy="474" r="48"/>
+              <g class="hz-badge" transform="translate(530,440)"><circle r="12"/><path d="M-5 0l3.5 3.5L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            </g>
+            <!-- прасувальна дошка (НЕБЕЗПЕКА) -->
+            <g class="hz" data-h="iron" tabindex="0" role="button" aria-label="Перевірити: прасувальна дошка">
+              <path d="M560 470l100-100M660 470l-100-100" stroke="#8C9BAB" stroke-width="6" stroke-linecap="round"/>
+              <path d="M540 356c0-6 6-10 12-10h130c14 0 22 6 22 12s-8 12-22 12H552c-6 0-12-6-12-14z" fill="#E7EEFF" stroke="#B9CBF2" stroke-width="3"/>
+              <path d="M576 348h72l-8 14h-58z" fill="#FFF" stroke="#D8C6B2" stroke-width="2"/>
+              <path d="M588 322c0-10 10-16 22-16h34c14 0 24 8 24 20v18h-80z" fill="#1E5EFF" stroke="#0B3EBF" stroke-width="3"/>
+              <path d="M606 322c0-6 6-10 12-10h20c8 0 12 4 12 10" fill="none" stroke="#0B3EBF" stroke-width="4"/>
+              <path d="M588 344h80" stroke="#0B3EBF" stroke-width="4"/>
+              <path d="M668 330C700 336 716 360 720 388" stroke="#6B5A4A" stroke-width="3" fill="none"/>
+              <g class="smokeRise" stroke="#9AA3AD" stroke-width="3" fill="none" stroke-linecap="round">
+                <path d="M604 300c4-8-4-12 0-20"/><path d="M632 296c4-8-4-12 0-20"/>
+              </g>
+              <rect class="hz-hit" x="556" y="268" width="136" height="110" rx="16"/>
+              <circle class="hz-ring" cx="622" cy="330" r="66"/>
+              <g class="hz-badge" transform="translate(668,284)"><circle r="12"/><path d="M-5 0l3.5 3.5L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+            </g>
+            <g id="fxDorm"></g>
+          </svg>
+          <div class="scene-cap"><svg class="ic ic-sm"><use href="#i-moon"/></svg>Вечір у гуртожитку. Клікай на порушення правил безпеки.</div>
+          <div class="scene-ov" id="ovDorm" hidden></div>
+        </div>
+      </div>
+      <aside class="card hz-panel scrolly reveal" style="--d:.1s">
+        <h4><svg class="ic"><use href="#i-alert"/></svg>Журнал небезпек</h4>
+        <ul class="hz-list" id="hzList"></ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 03 ЕЛЕКТРО ======= -->
+<section id="electro">
+  <span class="wm" aria-hidden="true">03</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker"><svg class="ic ic-sm"><use href="#i-bolt"/></svg>Розділ 03 · Електробезпека</span>
+      <h2>Не перевантаж мережу: живий калькулятор</h2>
+      <p>Вмикай прилади й дивись, що відбувається з розеткою. Стандартна група 16 А × 220 В витримує ≈ 3520 Вт. Перевищ — і провід гріється, ізоляція плавиться, автомат вибиває… якщо він справний.</p>
+    </div>
+    <div class="el-grid">
+      <div class="card calc reveal">
+        <h3><svg class="ic"><use href="#i-plug"/></svg>Що увімкнено в одну групу розеток?</h3>
+        <p class="sub">Натискай на прилади — вони додаються до навантаження миттєво.</p>
+        <div class="ap-grid" id="apGrid"></div>
+        <div class="calc-ctrl">
+          <label for="ampSel">Автомат групи:</label>
+          <select id="ampSel">
+            <option value="10">10 А · 2200 Вт</option>
+            <option value="16" selected>16 А · 3520 Вт</option>
+            <option value="25">25 А · 5500 Вт</option>
+          </select>
+          <div class="sp">
+            <button class="btn btn-ghost btn-sm" id="calcRand"><svg class="ic ic-sm"><use href="#i-spark"/></svg>Випадково</button>
+            <button class="btn btn-ghost btn-sm" id="calcReset"><svg class="ic ic-sm"><use href="#i-refresh"/></svg>Скинути</button>
+          </div>
+        </div>
+        <div class="meter">
+          <div>
+            <div class="meter-nums"><span id="wOut">0</span><span class="unit">Вт</span><span id="aOut">≈ 0,0 А</span></div>
+            <p class="limit-line">Ліміт групи: <b id="limitOut">3520 Вт</b> · завантаження <b id="loadPct">0%</b></p>
+            <div class="load-track"><div id="loadBar"></div></div>
+            <div class="load-marks"><span>0</span><span>70% — межа уваги</span><span>100% — ліміт</span></div>
+            <div id="overBadge"></div>
+          </div>
+          <div class="gauge-box">
+            <svg viewBox="0 0 220 132" aria-hidden="true">
+              <path d="M24 115 A86 86 0 0 1 126.1 30.5" stroke="#2FBF6B" stroke-width="14" fill="none" stroke-linecap="round"/>
+              <path d="M126.1 30.5 A86 86 0 0 1 179.6 64.4" stroke="#FFB020" stroke-width="14" fill="none"/>
+              <path d="M179.6 64.4 A86 86 0 0 1 196 115" stroke="#D92D20" stroke-width="14" fill="none" stroke-linecap="round"/>
+              <text x="18" y="130" font-size="10" font-weight="700" fill="#9A8876">0%</text>
+              <text x="96" y="16" font-size="10" font-weight="700" fill="#9A5B00">70%</text>
+              <text x="178" y="52" font-size="10" font-weight="700" fill="#A61B12">100%</text>
+              <g id="needle"><line x1="110" y1="115" x2="110" y2="40" stroke="#2A1E14" stroke-width="4.5" stroke-linecap="round"/><circle cx="110" cy="115" r="8" fill="#2A1E14"/></g>
+            </svg>
+          </div>
+        </div>
+        <div class="outlet-row">
+          <svg id="outletWrap" viewBox="0 0 140 150" aria-hidden="true">
+            <defs>
+              <radialGradient id="glow-a"><stop offset="0" stop-color="#FFB020"/><stop offset="1" stop-color="#FFB020" stop-opacity="0"/></radialGradient>
+              <radialGradient id="glow-r"><stop offset="0" stop-color="#E8442A"/><stop offset="1" stop-color="#E8442A" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse class="glowA" cx="70" cy="76" rx="60" ry="64" fill="url(#glow-a)"/>
+            <ellipse class="glowR" cx="70" cy="76" rx="62" ry="66" fill="url(#glow-r)"/>
+            <g class="smoke" stroke="#9AA3AD" stroke-width="3.5" fill="none" stroke-linecap="round">
+              <path d="M56 26c4-8-4-12 0-20"/><path d="M84 24c4-8-4-12 0-20"/>
+            </g>
+            <rect class="plate" x="30" y="30" width="80" height="92" rx="15" fill="#FFF" stroke="#E4CFB8" stroke-width="3.5"/>
+            <circle cx="70" cy="58" r="14" fill="#FBEFE3" stroke="#B9A48C" stroke-width="2.5"/>
+            <circle cx="64" cy="58" r="2.4" fill="#6B5A4A"/><circle cx="76" cy="58" r="2.4" fill="#6B5A4A"/>
+            <circle cx="70" cy="95" r="14" fill="#FBEFE3" stroke="#B9A48C" stroke-width="2.5"/>
+            <circle cx="64" cy="95" r="2.4" fill="#6B5A4A"/><circle cx="76" cy="95" r="2.4" fill="#6B5A4A"/>
+            <g class="plugvis"><rect x="60" y="86" width="20" height="18" rx="5" fill="#3A4754"/><path d="M70 104v22" stroke="#3A4754" stroke-width="5" stroke-linecap="round"/></g>
+            <g class="sparks" stroke="#FFB020" stroke-width="3" stroke-linecap="round">
+              <path d="M104 36l8-8M110 48h10M100 26v-10"/><path d="M32 34l-8-8M26 46H16" stroke="#E8442A"/>
+            </g>
+          </svg>
+          <div class="verdict" id="verdict">
+            <h4><svg class="ic"><use id="vIco" href="#i-check"/></svg><span id="vTitle">Мережа вільна</span></h4>
+            <p id="vText">Увімкни прилади зліва — і стеж за стрілкою, розеткою та вердиктом.</p>
+          </div>
+        </div>
+      </div>
+      <div class="el-side">
+        <div class="card sign-card reveal" style="--d:.05s"><div class="s-ic"><svg class="ic"><use href="#i-plug"/></svg></div><div><h5>Вилка або розетка гріється</h5><p>Поганий контакт чи перевантаження. Знеструм групу й повідом електрика / адміністрацію.</p></div></div>
+        <div class="card sign-card reveal" style="--d:.1s"><div class="s-ic"><svg class="ic"><use href="#i-flame"/></svg></div><div><h5>Запах паленого пластику</h5><p>Ізоляція вже плавиться. Вимкни автомат групи, не залишай без нагляду, виклич фахівця.</p></div></div>
+        <div class="card sign-card reveal" style="--d:.15s"><div class="s-ic"><svg class="ic"><use href="#i-bulb"/></svg></div><div><h5>Світло блимає, техніка « перезавантажується»</h5><p>Стрибки напруги від потужного споживача. Розподіли навантаження між різними групами.</p></div></div>
+        <div class="card sign-card reveal" style="--d:.2s"><div class="s-ic" style="background:var(--danger-soft);color:var(--danger-deep)"><svg class="ic"><use href="#i-spark"/></svg></div><div><h5>Іскри в розетці чи вимикачі</h5><p>Негайно знеструм групу на щитку. Це передвісник загоряння — сам не розбирай.</p></div></div>
+        <div class="golden reveal" style="--d:.25s">
+          <h4><svg class="ic"><use href="#i-bolt"/></svg>Золоті правила електробезпеки</h4>
+          <ul>
+            <li><svg class="ic ic-sm"><use href="#i-drop"/></svg>Мокрі руки — не до розетки. Вода проводить струм.</li>
+            <li><svg class="ic ic-sm"><use href="#i-plug"/></svg>Виймай вилку за корпус, ніколи — за кабель.</li>
+            <li><svg class="ic ic-sm"><use href="#i-alert"/></svg>Заміна ламп і будь-який ремонт — лише знеструмивши групу.</li>
+            <li><svg class="ic ic-sm"><use href="#i-x"/></svg>«Жучки» замість запобіжників — заборонені назавжди.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 04 ВОГНЕГАСНИКИ ======= -->
+<section id="extinguish">
+  <span class="wm" aria-hidden="true">04</span>
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker"><svg class="ic ic-sm"><use href="#i-ext"/></svg>Розділ 04 · Симулятор рішень</span>
+      <h2>Вогнегасник: обери правильний</h2>
+      <p>П'ять реальних сцен. Обери найкращий засіб — симулятор пояснить, чому інші варіанти гірші або смертельно небезпечні. Максимум — 10 балів.</p>
+    </div>
+    <div class="card ext-sim reveal" id="extSim" aria-live="polite"></div>
+    <div class="ext-refs">
+      <article class="card ext-ref reveal" style="--d:.05s">
+        <div class="e-ic"><svg class="ic"><use href="#i-ext"/></svg></div>
+        <h4>Порошковий · ОП</h4><p class="cls">Класи A, B, C, E (до 1000 В)</p>
+        <ul>
+          <li class="yes"><svg class="ic"><use href="#i-check"/></svg>Універсальний: тверді речовини, рідини, гази, електро до 1000 В з відстані ≥ 1 м.</li>
+          <li class="no"><svg class="ic"><use href="#i-x"/></svg>Не направляти на людей; порошок псує техніку й забирає видимість.</li>
+        </ul>
+      </article>
+      <article class="card ext-ref reveal" style="--d:.12s">
+        <div class="e-ic" style="background:var(--volt-soft);color:var(--volt-deep)"><svg class="ic"><use href="#i-ext-co2"/></svg></div>
+        <h4>Вуглекислотний · ВВ</h4><p class="cls">Класи B, E (до 10 000 В)</p>
+        <ul>
+          <li class="yes"><svg class="ic"><use href="#i-check"/></svg>Найкращий для електроніки під напругою: не лишає слідів, не проводить струм.</li>
+          <li class="no"><svg class="ic"><use href="#i-x"/></svg>Розтруб охолоджується до −70 °C — не тримати рукою! Не для тліючих матеріалів і людей.</li>
+        </ul>
+      </article>
+      <article class="card ext-ref reveal" style="--d:.2s">
+        <div class="e-ic" style="background:var(--cyan-soft);color:var(--cyan-deep)"><svg class="ic"><use href="#i-ext-foam"/></svg></div>
+        <h4>Повітряно-пінний · ВПВ</h4><p class="cls">Класи A, B</p>
+        <ul>
+          <li class="yes"><svg class="ic"><use href="#i-check"/></svg>Чудово охолоджує й ізолює папір, деревину, тканини та рідини.</li>
+          <li class="no"><svg class="ic"><use href="#i-x"/></svg>Категорично не для електроустановок під напругою — піна на водній основі проводить струм.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 05 ЕВАКУАЦІЯ ======= -->
+<section id="evacuation">
+  <span class="wm" aria-hidden="true">05</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker"><svg class="ic ic-sm"><use href="#i-exit"/></svg>Розділ 05 · Алгоритм дій</span>
+      <h2>Евакуація: розстав кроки у правильному порядку</h2>
+      <p>Перетягни картки (або скористайся стрілками) так, щоб вийшов правильний алгоритм дій під час пожежі в коледжі. Потім натисни «Перевірити порядок».</p>
+    </div>
+    <div class="ev-grid">
+      <div class="card ev-card reveal">
+        <h3><svg class="ic" style="color:var(--danger)"><use href="#i-grip"/></svg>Твої дії — від першої до останньої</h3>
+        <p class="sub">Порядок перемішано. Правильна послідовність — це секунди, що рятують життя.</p>
+        <ol class="ev-list" id="evList"></ol>
+        <div class="ev-ctrl">
+          <button class="btn btn-fire btn-sm" id="evCheck"><svg class="ic ic-sm"><use href="#i-check"/></svg>Перевірити порядок</button>
+          <button class="btn btn-ghost btn-sm" id="evShuffle"><svg class="ic ic-sm"><use href="#i-refresh"/></svg>Перемішати</button>
+        </div>
+        <div id="evBanner"><svg class="ic"><use href="#i-shield"/></svg>Ідеально! Ти знаєш алгоритм евакуації напам'ять.</div>
+      </div>
+      <div class="ev-side">
+        <div class="card dd-card do reveal" style="--d:.05s">
+          <h4><svg class="ic"><use href="#i-check"/></svg>Обов'язково</h4>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Йди спокійно, тримайся поручнів на сходах, не біжи.</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Задимлено — пригнись: чистіше повітря внизу, дихай через вологу тканину.</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Перед дверима перевір тил рукоятки: гаряча — не відчиняй.</li>
+          </ul>
+        </div>
+        <div class="card dd-card dont reveal" style="--d:.1s">
+          <h4><svg class="ic"><use href="#i-x"/></svg>Ніколи</h4>
+          <ul>
+            <li><svg class="ic"><use href="#i-x"/></svg>Не повертайся за телефоном, конспектами чи курткою.</li>
+            <li><svg class="ic"><use href="#i-x"/></svg>Не користуйся ліфтом — він зупиниться, шахта затягнеться димом.</li>
+            <li><svg class="ic"><use href="#i-x"/></svg>Не відчиняй гарячі двері й не розбивай вікна без потреби — приплив кисню живить вогонь.</li>
+          </ul>
+        </div>
+        <div class="trapped reveal" style="--d:.15s">
+          <h4><svg class="ic"><use href="#i-alert"/></svg>Якщо шлях відрізано</h4>
+          <p>Зачини двері, ущільни щілини тканиною (краще вологою). Подавай сигнали з вікна, телефонуй <b>101</b> і чітко назви поверх, кімнату та скільки вас. Не стрибай з висоти — чекай рятувальників, вони вже їдуть.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 06 ПЕРША ДОПОМОГА ======= -->
+<section id="firstaid">
+  <span class="wm" aria-hidden="true">06</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker"><svg class="ic ic-sm"><use href="#i-cross"/></svg>Розділ 06 · Профіль коледжу</span>
+      <h2>Перша допомога: опіки та електротравма</h2>
+      <p>Ти — майбутній медик. Ці два алгоритми мають відскакувати від зубів. Розгорни кроки, розвінчай міфи — і потренуй ритм серцево-легеневої реанімації на живому тренажері.</p>
+    </div>
+    <div class="fa-grid">
+      <div class="card fa-card fa-burn reveal">
+        <div class="fa-head"><div class="f-ic"><svg class="ic ic-lg"><use href="#i-flame"/></svg></div><div><h3>Термічний опік</h3><small>полум'я, окріп, гарячі предмети</small></div></div>
+        <details class="acc" open><summary><span class="n">1</span>Припини дію тепла<svg class="ic chev"><use href="#i-chev"/></svg></summary><div class="acc-body">Загаси полум'я, відсунь від гарячого. Зніми кільця, браслети, годинник поблизу опіку, поки не набрякло. Прилиплий одяг не відривай — обріж навколо.<div class="warn-strip"><svg class="ic"><use href="#i-alert"/></svg>Прилиплу тканину не відривати — це рана.</div></div></details>
+        <details class="acc"><summary><span class="n">2</span>Охолоджуй 15–20 хвилин<svg class="ic chev"><use href="#i-chev"/></svg></summary><div class="acc-body">Прохолодна проточна вода (не крижана!) 15–20 хв. Це зупиняє поглиблення опіку й знеболює. Лід прикладати не можна — додаткове пошкодження тканин.</div></details>
+        <details class="acc"><summary><span class="n">3</span>Накрий чистою серветкою<svg class="ic chev"><use href="#i-chev"/></svg></summary><div class="acc-body">Суха стерильна серветка або чиста тканина, нещільно. Харчова плівка підходить для_transportування опіку. Вату на рану не класти — волокна прилипають.</div></details>
+        <details class="acc"><summary><span class="n">4</span>Чого робити НЕ можна<svg class="ic chev"><use href="#i-chev"/></svg></summary><div class="acc-body">Не мастити олією, сметаною, кремами й «пантенолом одразу» — жир утримує жар. Не проколювати пухирі. Не відривати прилипле.<div class="warn-strip"><svg class="ic"><use href="#i-x"/></svg>Олія на опік = глибша рана.</div></div></details>
+        <details class="acc"><summary><span class="n">5</span>Коли телефонувати 103<svg class="ic chev"><use href="#i-chev"/></svg></summary><div class="acc-body">Опік більший за долоню потерпілого; обличчя, шия, дихальні шляхи (осиплість, кашель, кіптява біля носа); діти й літні; глибокий опік; будь-який електричний чи хімічний. Дай знеболювальне за потреби, стеж за станом.</div></details>
+      </div>
+      <div class="card fa-card fa-shock reveal" style="--d:.1s">
+        <div class="fa-head"><div class="f-ic"><svg class="ic ic-lg"><use href="#i-bolt"/></svg></div><div><h3>Ураження електричним струмом</h3><small>безпека рятувальника — перша</small></div></div>
+        <details class="acc" open><summary><span class="n">1</span>Спершу — знеструм<svg class="ic chev"><use href="#i-chev"/></svg></summary><div class="acc-body">Вимкни рубильник / автомат, вийми вилку. Поки струм діє, потерпілий — частина кола.<div class="warn-strip"><svg class="ic"><use href="#i-alert"/></svg>Не торкайся голою рукою — станеш другою жертвою.</div></div></details>
+        <details class="acc"><summary><span class="n">2</span>Не можеш вимкнути — ізольоване відштовхування<svg class="ic chev"><use href="#i-chev"/></svg></summary><div class="acc-body">Стій на сухій дошці / гумі, відштовхни провід сухою дерев'яною палицею, пластиком, сухою мотузкою. Для високої напруги — не наближайся ближче 8 м, чекай енергетиків (крокова напруга!).</div></details>
+        <details class="acc"><summary><span class="n">3</span>Виклич 103 — завжди<svg class="ic chev"><use href="#i-chev"/></svg></summary><div class="acc-body">Кожна електротравма потребує огляду лікаря та ЕКГ: небезпечні аритмії можуть з'явитися через години після «легкого удару».</div></details>
+        <details class="acc"><summary><span class="n">4</span>Перевір свідомість і дихання<svg class="ic chev"><use href="#i-chev"/></svg></summary><div class="acc-body">Гукни, обережно стисни плечі. Закинь голову, підніми підборіддя, слухай і дивись на грудну клітку ≤ 10 секунд. Є дихання — стабільне бокове положення, зігрій, контроль.</div></details>
+        <details class="acc"><summary><span class="n">5</span>Немає дихання — СЛР 30:2<svg class="ic chev"><use href="#i-chev"/></svg></summary><div class="acc-body">Компресії по центру грудної клітки: 100–120/хв, глибина 5–6 см, 30 компресій : 2 вдихи (без підготовки — лише компресії, без перерв). Увімкни AED/дефібрилятор, якщо доступний, і слухай його підказки.</div></details>
+        <details class="acc"><summary><span class="n">6</span>Опіки «входу» і «виходу» струму<svg class="ic chev"><use href="#i-chev"/></svg></summary><div class="acc-body">Знайди мітки струму на шкірі, накрий сухі стерильні серветки. Зовні маленькі — усередині глибокі. Зігрій потерпілого, спокій, постійний контроль до приїзду 103.</div></details>
+      </div>
+    </div>
+
+    <div class="myths" id="myths">
+      <button class="myth reveal" aria-pressed="false" style="--d:.05s"><span class="myth-in">
+        <span class="myth-face myth-front"><span class="tag tag-warn">міф чи факт?</span><span class="q">«Опік треба змастити олією або сметаною»</span><span class="hint"><svg class="ic ic-sm"><use href="#i-refresh"/></svg>натисни, щоб перевернути</span></span>
+        <span class="myth-face myth-back"><b><svg class="ic"><use href="#i-x"/></svg>МІФ</b><p>Жир утримує жар у тканинах і поглиблює опік. Лише прохолодна проточна вода 15–20 хвилин.</p></span>
+      </span></button>
+      <button class="myth reveal" aria-pressed="false" style="--d:.1s"><span class="myth-in">
+        <span class="myth-face myth-front"><span class="tag tag-warn">міф чи факт?</span><span class="q">«Якщо людину відпустило від струму — лікар не потрібен»</span><span class="hint"><svg class="ic ic-sm"><use href="#i-refresh"/></svg>натисни, щоб перевернути</span></span>
+        <span class="myth-face myth-back"><b><svg class="ic"><use href="#i-x"/></svg>МІФ</b><p>Порушення ритму серця можуть з'явитися через години. Кожна електротравма — огляд лікаря та ЕКГ.</p></span>
+      </span></button>
+      <button class="myth reveal" aria-pressed="false" style="--d:.15s"><span class="myth-in">
+        <span class="myth-face myth-front"><span class="tag tag-warn">міф чи факт?</span><span class="q">«Пінним вогнегасником можна гасити розетку»</span><span class="hint"><svg class="ic ic-sm"><use href="#i-refresh"/></svg>натисни, щоб перевернути</span></span>
+        <span class="myth-face myth-back"><b><svg class="ic"><use href="#i-x"/></svg>МІФ</b><p>Піна на водній основі проводить струм. Для електро — CO₂ або порошок, і краще спершу знеструмити.</p></span>
+      </span></button>
+      <button class="myth reveal" aria-pressed="false" style="--d:.2s"><span class="myth-in">
+        <span class="myth-face myth-front"><span class="tag tag-warn">міф чи факт?</span><span class="q">«Під час пожежі можна швидко збігти ліфтом»</span><span class="hint"><svg class="ic ic-sm"><use href="#i-refresh"/></svg>натисни, щоб перевернути</span></span>
+        <span class="myth-face myth-back"><b><svg class="ic"><use href="#i-x"/></svg>МІФ</b><p>Ліфт зупиниться від знеструмлення, шахта затягнеться димом. Евакуація — тільки сходами.</p></span>
+      </span></button>
+    </div>
+
+    <div class="card cpr reveal">
+      <div class="cpr-info">
+        <h3><svg class="ic"><use href="#i-heart"/></svg>Тренажер ритму СЛР</h3>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>110 ударів/хв</b> — середина діапазону 100–120.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span>Тисни на кнопку <b>в ритм пульсації</b> та звуку метронома.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span>Глибина компресій у дорослого — <b>5–6 см</b>, руки в замок, центр грудної клітки.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span>Після <b>30 компресій — 2 вдихи</b> (тренажер сам зробить паузу).</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span>Звук метронома керується кнопкою <b>вгорі сторінки</b>.</span></li>
+        </ul>
+      </div>
+      <div class="cpr-stage">
+        <div class="pad-zone">
+          <div id="padRing"></div>
+          <button id="pad" aria-label="Тиснути компресію в ритм">
+            <svg class="ic"><use href="#i-heart"/></svg>
+            <span id="padCount">0/30</span>
+            <small>тисни в ритм</small>
+          </button>
+          <div id="breathOv"><svg class="ic"><use href="#i-wind"/></svg>2 вдихи…<small style="font-weight:600">не більше 10 с паузи</small></div>
+        </div>
+        <span id="padFeed">Натисни «Старт» — і тримай ритм</span>
+        <div class="cpr-stats">
+          <span class="pill"><svg class="ic ic-sm" style="color:var(--leaf)"><use href="#i-heart"/></svg>компресій <b id="stTaps">0</b></span>
+          <span class="pill"><svg class="ic ic-sm" style="color:var(--volt)"><use href="#i-timer"/></svg>влучність <b id="stAcc">—</b></span>
+          <span class="pill"><svg class="ic ic-sm" style="color:var(--cyan)"><use href="#i-refresh"/></svg>циклів 30:2 <b id="stCycles">0</b></span>
+        </div>
+        <div class="cpr-ctrl">
+          <button class="btn btn-volt" id="cprStart"><svg class="ic"><use id="cprStartIco" href="#i-play"/></svg><span id="cprStartLbl">Старт · 110/хв</span></button>
+          <button class="btn btn-ghost" id="cprReset"><svg class="ic"><use href="#i-refresh"/></svg>Скинути</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 07 ТЕСТ ======= -->
+<section id="quiz">
+  <span class="wm" aria-hidden="true">07</span>
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker"><svg class="ic ic-sm"><use href="#i-shield"/></svg>Розділ 07 · Контроль знань</span>
+      <h2>Перевір себе: 10 питань</h2>
+      <p>Питання й варіанти перемішуються щоразу. Після кожної відповіді — пояснення, наприкінці — оцінка та робота над помилками.</p>
+    </div>
+    <div class="card quiz-card reveal">
+      <div id="quizBody">
+        <div class="q-top">
+          <span class="qn">Питання <span id="qNum">1</span>/10</span>
+          <span class="pill q-best"><svg class="ic ic-sm" style="color:var(--grape)"><use href="#i-star"/></svg>рекорд <b id="qBestTop">—</b></span>
+        </div>
+        <div class="q-track"><div id="qBar"></div></div>
+        <h3 id="qText"></h3>
+        <div class="q-opts" id="qOpts"></div>
+        <div id="qWhy"><svg class="ic"><use href="#i-bulb"/></svg><div><b>Чому так:</b> <span id="qWhyTxt"></span></div></div>
+        <div class="q-next" id="qNextWrap"><button class="btn btn-volt btn-sm" id="qNext">Далі<svg class="ic ic-sm"><use href="#i-down"/></svg></button></div>
+      </div>
+      <div class="quiz-end" id="quizEnd">
+        <div class="ring-box">
+          <svg width="150" height="150" viewBox="0 0 150 150">
+            <circle cx="75" cy="75" r="54" fill="none" stroke="#F1E8FF" stroke-width="13"/>
+            <circle id="ringFg" cx="75" cy="75" r="54" fill="none" stroke="url(#g-ring)" stroke-width="13" stroke-linecap="round" stroke-dasharray="339.292" stroke-dashoffset="339.292"/>
+            <defs><linearGradient id="g-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A3FFC"/><stop offset="1" stop-color="#1E5EFF"/></linearGradient></defs>
+          </svg>
+          <span class="ring-val" id="endScore">0/10</span>
+        </div>
+        <h3 id="endGrade"></h3>
+        <span class="pill" id="endBest" style="margin-bottom:16px"></span>
+        <div class="end-review scrolly" id="endReview"></div>
+        <button class="btn btn-fire" id="quizRestart"><svg class="ic"><use href="#i-refresh"/></svg>Пройти ще раз</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 08 ЧЕКЛИСТ ======= -->
+<section id="checklist">
+  <span class="wm" aria-hidden="true">08</span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker"><svg class="ic ic-sm"><use href="#i-check"/></svg>Розділ 08 · Пам'ятка готовності</span>
+      <h2>Чеклист: чи готовий ти та твоє приміщення?</h2>
+      <p>Відміть те, що вже виконуєш. Прогрес зберігається у твоєму браузері. Завантаж персональну пам'ятку з екстреними номерами та алгоритмами.</p>
+    </div>
+    <div class="ck-grid">
+      <div class="card ck-card reveal"><div class="ck-list" id="ckList"></div></div>
+      <aside class="card ck-side reveal" style="--d:.1s">
+        <div class="ck-ring">
+          <svg width="110" height="110" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="34" fill="none" stroke="#DFF7FC" stroke-width="11"/>
+            <circle id="ckRing" cx="55" cy="55" r="34" fill="none" stroke="#00A6C8" stroke-width="11" stroke-linecap="round" stroke-dasharray="213.63" stroke-dashoffset="213.63"/>
+          </svg>
+          <span class="val" id="ckPct">0%</span>
+        </div>
+        <p id="ckCount">Виконано 0 із 8 пунктів</p>
+        <button class="btn btn-volt" id="ckDownload"><svg class="ic"><use href="#i-download"/></svg>Завантажити пам'ятку</button>
+        <button class="btn btn-ghost" id="ckReset"><svg class="ic"><use href="#i-refresh"/></svg>Скинути відмітки</button>
+        <p class="ck-note"><svg class="ic ic-sm"><use href="#i-lock"/></svg>зберігається локально, без реєстрації</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ======= ФУТЕР ======= -->
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-about">
+        <div class="ft-brand">
+          <svg width="42" height="46" viewBox="0 0 64 70" aria-hidden="true"><path d="M32 3 59 13v20c0 17-11 27-27 33C16 60 5 50 5 33V13Z" fill="#E8442A"/><path d="M30 17c4 7 11 10 11 19a11 11 0 0 1-22 0c0-5 3-9 5.5-12 .5 3.5 2.2 5.5 4.2 5.5-1.2-5-.2-9 1.3-12.5z" fill="#FFB020"/><path d="M43 26 35 40h6l-4 14 12-17h-6l5-11z" fill="#E7EEFF"/></svg>
+          <b>КЗ СОР «Шосткинський фаховий<br>медичний коледж»</b>
+        </div>
+        <p>Інтерактивний навчальний матеріал для здобувачів освіти з теми «Пожежна безпека та електробезпека в навчальних аудиторіях і в побуті». м. Шостка, Сумська область.</p>
+      </div>
+      <div class="ft-links">
+        <h4>Розділи уроку</h4>
+        <a href="#rules">Правила безпеки</a>
+        <a href="#hazard">Тренажер «Знайди небезпеки»</a>
+        <a href="#electro">Калькулятор навантаження</a>
+        <a href="#extinguish">Вибір вогнегасника</a>
+        <a href="#evacuation">Алгоритм евакуації</a>
+        <a href="#firstaid">Перша допомога + СЛР</a>
+        <a href="#quiz">Підсумковий тест</a>
+      </div>
+      <div class="ft-nums">
+        <h4>Екстрені номери</h4>
+        <a href="tel:101"><b>101</b>Пожежно-рятувальна служба</a>
+        <a href="tel:112"><b>112</b>Єдиний екстрений номер</a>
+        <a href="tel:103"><b>103</b>Екстрена медична допомога</a>
+        <a href="tel:102"><b>102</b>Поліція</a>
+        <a href="tel:104"><b>104</b>Аварійна газова служба</a>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© <span id="year">2026</span> · Навчальний інтерактивний матеріал. Не замінює офіційні інструкції з БЖД закладу.</span>
+      <span>У надзвичайній ситуації — виконуй вказівки рятувальників та адміністрації.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ======= SOS ======= -->
+<button id="sosFab" data-sos aria-label="Екстрені номери та інструкція виклику">
+  <svg class="ic"><use href="#i-phone"/></svg><b>SOS</b>
+</button>
+<div class="modal" id="sosModal" hidden role="dialog" aria-modal="true" aria-labelledby="sosTitle">
+  <div class="modal-back" data-close></div>
+  <div class="modal-box scrolly">
+    <button id="sosClose" data-close aria-label="Закрити"><svg class="ic"><use href="#i-x"/></svg></button>
+    <h3 id="sosTitle"><svg class="ic ic-lg"><use href="#i-phone"/></svg>Екстрені номери</h3>
+    <p class="sub">Натисни номер, щоб зателефонувати з телефона. Виклик екстрених служб — безкоштовний.</p>
+    <div class="sos-grid">
+      <a class="sos-num sos-101" href="tel:101"><span><span class="n">101</span><small>пожежно-рятувальна · ДСНС</small></span><svg class="ic"><use href="#i-flame"/></svg></a>
+      <a class="sos-num sos-112" href="tel:112"><span><span class="n">112</span><small>єдиний екстрений номер</small></span><svg class="ic"><use href="#i-phone"/></svg></a>
+      <a class="sos-num sos-103" href="tel:103"><span><span class="n">103</span><small>екстрена медична допомога</small></span><svg class="ic"><use href="#i-cross"/></svg></a>
+      <a class="sos-num sos-102" href="tel:102"><span><span class="n">102</span><small>поліція</small></span><svg class="ic"><use href="#i-shield"/></svg></a>
+      <a class="sos-num sos-104" href="tel:104"><span><span class="n">104</span><small>аварійна газова служба</small></span><svg class="ic"><use href="#i-valve"/></svg></a>
+    </div>
+    <div class="sos-script">
+      <h4><svg class="ic ic-sm" style="color:var(--fire)"><use href="#i-pin"/></svg>Що сказати диспетчеру — чітко й по порядку</h4>
+      <ul>
+        <li><span class="n">1</span><span><b>Точну адресу:</b> місто, вулиця, номер будинку, поверх (адресу коледжу знай на інформаційному стенді).</span></li>
+        <li><span class="n">2</span><span><b>Що сталося:</b> що горить / дим / людина під напругою, площа й масштаб.</span></li>
+        <li><span class="n">3</span><span><b>Чи є люди в небезпеці:</b> скільки, де саме, чи є поранені.</span></li>
+        <li><span class="n">4</span><span><b>Своє ім'я та номер телефону</b> — щоб диспетчер міг уточнити деталі.</span></li>
+        <li><span class="n">5</span><span><b>Зустрінь бригаду</b> біля входу, якщо це безпечно, й покажи найкоротший шлях.</span></li>
+      </ul>
+      <p class="sos-note"><svg class="ic ic-sm"><use href="#i-alert"/></svg>Не клади слухавку першим — диспетчер скаже, коли інформації достатньо.</p>
+    </div>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<noscript><div style="position:fixed;inset:auto 0 0 0;background:#B7290E;color:#fff;padding:14px;text-align:center;font-weight:700;z-index:3000">Для інтерактивних тренажерів увімкни JavaScript.</div></noscript>
+
+<script>
+(function(){
+"use strict";
+/* ================= УТИЛІТИ ================= */
+const $=(s,c)=>(c||document).querySelector(s), $$=(s,c)=>Array.from((c||document).querySelectorAll(s));
+const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const shuffle=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const PALETTE=["#E8442A","#FF8A00","#FFB020","#1E5EFF","#00A6C8","#149A52","#8A3FFC"];
+/* ---- звук ---- */
+let actx=null,muted=store.get("sb-muted",false);
+function ensureAudio(){if(muted)return;if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(actx&&actx.state==="suspended")actx.resume()}
+function tone(f,dur,type,g,when){
+  if(muted)return;ensureAudio();if(!actx)return;
+  dur=dur||.06;type=type||"sine";g=g||.1;when=when||0;
+  const t=actx.currentTime+when,o=actx.createOscillator(),gn=actx.createGain();
+  o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(gn);gn.connect(actx.destination);o.start(t);o.stop(t+dur+.03);
+}
+const sndTick=()=>tone(1050,.045,"square",.07);
+const sndOk=()=>tone(880,.09,"sine",.1);
+const sndBad=()=>tone(210,.14,"sawtooth",.07);
+const sndChord=()=>[523.25,659.25,783.99].forEach((f,i)=>tone(f,.4,"sine",.06,i*.07));
+/* ---- тости ---- */
+const toastBox=$("#toasts");
+const TOAST_IC={ok:"i-check",warn:"i-alert",err:"i-x",info:"i-bulb"};
+function toast(msg,type,dur){
+  type=type||"info";dur=dur||2600;
+  while(toastBox.children.length>=4)toastBox.firstChild.remove();
+  const el=document.createElement("div");el.className="toast "+type;
+  el.innerHTML='<svg class="ic"><use href="#'+TOAST_IC[type]+'"/></svg><span></span>';
+  el.lastElementChild.textContent=msg;toastBox.appendChild(el);
+  if(el.animate&&!RM)el.animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:260,easing:"ease-out"});
+  setTimeout(()=>{if(el.animate&&!RM){const a=el.animate([{opacity:1},{opacity:0,transform:"translateY(8px)"}],{duration:220});a.onfinish=()=>el.remove()}else el.remove()},dur);
+}
+/* ---- конфеті ---- */
+function burst(container,n){
+  if(RM||!container||!Element.prototype.animate)return;
+  const pos=getComputedStyle(container).position;
+  if(pos==="static")container.style.position="relative";
+  for(let i=0;i<(n||26);i++){
+    const s=document.createElement("span");s.className="confetti";
+    s.style.background=PALETTE[i%PALETTE.length];s.style.left="50%";s.style.top="38%";
+    container.appendChild(s);
+    const dx=(Math.random()-.5)*320,dy=-(40+Math.random()*160),rot=(Math.random()-.5)*720;
+    const a=s.animate([
+      {transform:"translate(0,0) rotate(0deg)",opacity:1},
+      {transform:"translate("+dx*.7+"px,"+dy+"px) rotate("+rot*.6+"deg)",opacity:1,offset:.45},
+      {transform:"translate("+dx+"px,"+(dy+260)+"px) rotate("+rot+"deg)",opacity:0}
+    ],{duration:950+Math.random()*500,easing:"cubic-bezier(.2,.7,.3,1)"});
+    a.onfinish=()=>s.remove();
+  }
+}
+/* ================= НАВІГАЦІЯ ================= */
+const nav=$("#nav"),burger=$("#burger"),panel=$("#mobilePanel"),pbar=$("#progressBar"),heroFx=$("#heroFx");
+let lastFocus=null;
+burger.addEventListener("click",()=>{
+  const open=panel.classList.toggle("open");
+  burger.setAttribute("aria-expanded",open);
+  burger.querySelector("use").setAttribute("href",open?"#i-x":"#i-menu");
+});
+panel.addEventListener("click",e=>{if(e.target.closest("a")){panel.classList.remove("open");burger.setAttribute("aria-expanded","false");burger.querySelector("use").setAttribute("href","#i-menu")}});
+/* звук */
+const sndBtn=$("#sndBtn"),sndIco=$("#sndIco");
+function paintSound(){
+  sndBtn.setAttribute("aria-pressed",muted);
+  sndBtn.setAttribute("aria-label",muted?"Увімкнути звук":"Вимкнути звук");
+  sndBtn.title=muted?"Звук: вимкнено":"Звук: увімкнено";
+  sndIco.setAttribute("href",muted?"#i-mute":"#i-sound");
+}
+sndBtn.addEventListener("click",()=>{muted=!muted;store.set("sb-muted",muted);paintSound();if(!muted){ensureAudio();sndOk()}toast(muted?"Звук вимкнено":"Звук увімкнено","info",1600)});
+paintSound();
+/* прогрес + паралакс */
+let ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    const y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    pbar.style.width=(h>0?(y/h)*100:0)+"%";
+    nav.classList.toggle("scrolled",y>8);
+    if(!RM&&heroFx&&y<900)heroFx.style.transform="translateY("+(y*.16)+"px)";
+    ticking=false;
+  });
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+/* scrollspy */
+const spyLinks=$$("a[data-spy]");
+if("IntersectionObserver" in window){
+  const spy=new IntersectionObserver(es=>{
+    es.forEach(en=>{if(en.isIntersecting){spyLinks.forEach(a=>a.classList.toggle("on",a.dataset.spy===en.target.id))}});
+  },{rootMargin:"-38% 0px -55% 0px"});
+  spyLinks.forEach(a=>{const sec=document.getElementById(a.dataset.spy);if(sec)spy.observe(sec)});
+  /* reveal */
+  const ro=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}})},{threshold:.12});
+  $$(".reveal").forEach(el=>ro.observe(el));
+}else{$$(".reveal").forEach(el=>el.classList.add("in"))}
+/* дублюємо рядок для безшовного marquee */
+const mt=$("#marqueeTrack");mt.innerHTML+=mt.innerHTML;
+/* ================= SOS МОДАЛКА ================= */
+const modal=$("#sosModal");
+function openSos(trigger){
+  lastFocus=trigger||null;modal.hidden=false;
+  requestAnimationFrame(()=>modal.classList.add("open"));
+  document.body.style.overflow="hidden";$("#sosClose").focus();
+}
+function closeSos(){
+  modal.classList.remove("open");document.body.style.overflow="";
+  setTimeout(()=>{modal.hidden=true;if(lastFocus)lastFocus.focus()},260);
+}
+document.addEventListener("click",e=>{
+  const op=e.target.closest("[data-sos]");if(op){openSos(op);return}
+  if(e.target.closest("[data-close]"))closeSos();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeSos()});
+/* ================= ТРЕНАЖЕР НЕБЕЗПЕК ================= */
+const HZ={
+  class:{label:"Аудиторія",items:[
+    {id:"strip",name:"Перевантажений подовжувач",tip:"П'ять вилок в один подовжувач — перегрів і загоряння. Розподіляй потужні прилади між різними групами розеток."},
+    {id:"cord",name:"Пошкоджений кабель з іскрами",tip:"Оголені жили іскрять. Негайно знеструм і повідом викладача — користуватися приладом не можна."},
+    {id:"exit",name:"Захаращений евакуаційний вихід",tip:"Коробки біля дверей коштують секунд під час евакуації. Проходи й виходи завжди вільні."},
+    {id:"heater",name:"Папір на обігрівачі",tip:"Папір займається від нагрітого корпусу. Горючі речі — щонайменше за 0,5 м від приладів."},
+    {id:"ext",name:"Прострочений вогнегасник",tip:"Манометр у червоній зоні — вогнегасник не спрацює. Перевіряй строк і тиск, повідомляй адміністрацію."},
+    {id:"bag",name:"Рюкзак у проході між партами",tip:"У диму й темряві об нього спіткнешся. Проходи між рядами мають бути вільними."}
+  ]},
+  dorm:{label:"Гуртожиток",items:[
+    {id:"phone",name:"Телефон під подушкою на зарядці",tip:"Літієвий акумулятор перегрівається без тепловідводу. Заряджай на столі, не в ліжку."},
+    {id:"iron",name:"Забута увімкнена праска",tip:"Праска на тканині спричиняє загоряння за хвилини. Вимикай з розетки, щойно закінчив."},
+    {id:"curtain",name:"Штора впритул до обігрівача",tip:"Тканина біля нагрівача тліє й спалахує. Дистанція — щонайменше 0,5 м."},
+    {id:"candle",name:"Запалена свічка біля ліжка",tip:"Відкрите полум'я + постіль = вогонь за секунди. У гуртожитку свічки заборонені."},
+    {id:"smoke",name:"Сигарета, що тліє, біля ліжка",tip:"Тління в постелі годинами непомітне, а вночі — смертельне. Куріння в приміщенні заборонене."},
+    {id:"detector",name:"Димовий датчик без батарейки",tip:"Датчик без живлення мовчить. Перевіряй батарейку щомісяця кнопкою TEST."}
+  ]}
+};
+const hzState={};
+["class","dorm"].forEach(k=>{hzState[k]={found:new Set(),wrong:0,hints:3,ms:0,started:false,done:false}});
+let hzActive="class";
+const hzSvg={class:$("#svgClass"),dorm:$("#svgDorm")};
+const hzWrap={class:$("#wrapClass"),dorm:$("#wrapDorm")};
+const hzOv={class:$("#ovClass"),dorm:$("#ovDorm")};
+const hzFxEls={class:$("#fxClass"),dorm:$("#fxDorm")};
+const SAFE_MSGS=["Тут безпечно — шукай далі!","Це не небезпека. Придивись уважніше.","Без порушень у цій зоні.","Мимо! Небезпеки ховаються в дрібницях."];
+const hzScore=st=>Math.max(0,st.found.size*100-st.wrong*10-(3-st.hints)*25);
+function hzHUD(){
+  const st=hzState[hzActive];
+  $("#hzFound").textContent=st.found.size+"/6";
+  $("#hzTime").textContent=fmt(st.ms);
+  $("#hzWrong").textContent=st.wrong;
+  $("#hzScore").textContent=hzScore(st);
+  $("#hzBest").textContent=store.get("sb-hz-best-"+hzActive,0);
+  $("#hintCount").textContent=st.hints;
+  $("#hintBtn").disabled=st.hints<=0||st.done;
+}
+function hzList(){
+  const st=hzState[hzActive];
+  $("#hzList").innerHTML=HZ[hzActive].items.map((it,i)=>{
+    const f=st.found.has(it.id);
+    return '<li class="hz-item'+(f?" found":"")+'"'+(f?' data-id="'+it.id+'" role="button" tabindex="0" title="Показати на сцені"':"")+'>'+
+      '<span class="hz-idx">'+(f?"✓":(i+1))+"</span><div>"+
+      '<div class="hz-name"><svg class="ic ic-sm"><use href="#'+(f?"i-check":"i-lock")+'"/></svg>'+(f?it.name:"Небезпека "+(i+1))+"</div>"+
+      '<div class="hz-tip">'+(f?it.tip:"Ще не знайдено — шукай на сцені…")+"</div></div></li>";
+  }).join("");
+}
+function ringOf(scene,id){return hzSvg[scene].querySelector('g.hz[data-h="'+id+'"] .hz-ring')}
+function flashRing(scene,id,cls){
+  const r=ringOf(scene,id);if(!r)return;
+  r.classList.add(cls);setTimeout(()=>r.classList.remove(cls),cls==="hint"?2600:1300);
+}
+function ripple(scene,e){
+  const svg=hzSvg[scene];if(!svg.getScreenCTM)return;
+  const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+  const m=svg.getScreenCTM();if(!m)return;
+  const p=pt.matrixTransform(m.inverse());
+  const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+  c.setAttribute("cx",p.x);c.setAttribute("cy",p.y);c.setAttribute("r","8");
+  c.setAttribute("fill","none");c.setAttribute("stroke","#1E5EFF");c.setAttribute("stroke-width","3");
+  c.innerHTML='<animate attributeName="r" from="8" to="46" dur="0.55s" fill="freeze"/><animate attributeName="opacity" from="0.9" to="0" dur="0.55s" fill="freeze"/>';
+  hzFxEls[scene].appendChild(c);setTimeout(()=>c.remove(),620);
+}
+function hzComplete(scene){
+  const st=hzState[scene];st.done=true;
+  const score=hzScore(st),prevBest=store.get("sb-hz-best-"+scene,0);
+  const isRecord=score>prevBest;if(isRecord)store.set("sb-hz-best-"+scene,score);
+  const penalty=st.wrong+(3-st.hints);
+  const stars=penalty===0?3:penalty<=3?2:1;
+  const other=scene==="class"?"dorm":"class";
+  hzOv[scene].innerHTML='<div class="ov-in">'+
+    '<div class="ov-stars">'+[1,2,3].map(i=>'<svg class="ic'+(i>stars?" off":"")+'"><use href="#i-star"/></svg>').join("")+"</div>"+
+    "<h3>Сцену очищено!</h3>"+
+    "<p>Усі 6 небезпек знайдено за "+fmt(st.ms)+" · хибних кліків: "+st.wrong+" · підказок: "+(3-st.hints)+"</p>"+
+    '<div class="ov-score">'+score+" балів</div>"+
+    (isRecord?'<span class="ov-best">🏆 Новий рекорд сцени!</span>':'<span class="ov-best">Рекорд: '+Math.max(prevBest,score)+"</span>")+
+    '<div class="ov-btns"><button class="btn btn-fire btn-sm" data-act="restart"><svg class="ic ic-sm"><use href="#i-refresh"/></svg>Ще раз</button>'+
+    '<button class="btn btn-ghost btn-sm" data-act="other"><svg class="ic ic-sm"><use href="#'+(other==="class"?"i-board":"i-bed")+'"/></svg>Сцена «'+HZ[other].label+"»</button></div></div>";
+  hzOv[scene].hidden=false;
+  sndChord();burst(hzWrap[scene],30);
+  toast("Сцену «"+HZ[scene].label+"» очищено: "+score+" балів!","ok",3400);
+  hzHUD();
+}
+function hzFound(scene,id){
+  const st=hzState[scene];
+  if(st.done)return;
+  st.started=true;
+  if(st.found.has(id)){flashRing(scene,id,"flash");toast("Цю небезпеку вже знайдено","info",1500);return}
+  st.found.add(id);
+  hzSvg[scene].querySelector('g.hz[data-h="'+id+'"]').classList.add("found");
+  const it=HZ[scene].items.find(x=>x.id===id);
+  sndOk();toast("Знайдено: "+it.name,"ok",2400);
+  hzList();hzHUD();
+  if(st.found.size===6)hzComplete(scene);
+}
+function hzReset(scene){
+  const st=hzState[scene];
+  st.found.clear();st.wrong=0;st.hints=3;st.ms=0;st.started=false;st.done=false;
+  $$("g.hz",hzSvg[scene]).forEach(g=>g.classList.remove("found"));
+  $$(".hz-ring",hzSvg[scene]).forEach(r=>r.classList.remove("hint","flash"));
+  hzOv[scene].hidden=true;hzOv[scene].innerHTML="";
+  if(scene===hzActive){hzList();hzHUD()}
+}
+function hzSwitch(scene){
+  hzActive=scene;
+  $$(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.scene===scene));
+  hzWrap.class.hidden=scene!=="class";hzWrap.dorm.hidden=scene!=="dorm";
+  hzList();hzHUD();
+}
+$$(".tab").forEach(t=>t.addEventListener("click",()=>hzSwitch(t.dataset.scene)));
+["class","dorm"].forEach(scene=>{
+  const svg=hzSvg[scene];
+  svg.addEventListener("click",e=>{
+    const st=hzState[scene];if(st.done)return;
+    const g=e.target.closest("g.hz");
+    if(g){hzFound(scene,g.dataset.h);return}
+    st.started=true;st.wrong++;
+    ripple(scene,e);sndBad();
+    toast(SAFE_MSGS[Math.floor(Math.random()*SAFE_MSGS.length)],"warn",1700);
+    hzHUD();
+  });
+  svg.addEventListener("keydown",e=>{
+    const g=e.target.closest("g.hz");
+    if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();hzFound(scene,g.dataset.h)}
+  });
+  hzOv[scene].addEventListener("click",e=>{
+    const b=e.target.closest("[data-act]");if(!b)return;
+    if(b.dataset.act==="restart")hzReset(scene);
+    else{const other=scene==="class"?"dorm":"class";hzSwitch(other)}
+  });
+});
+$("#hzList").addEventListener("click",e=>{
+  const li=e.target.closest(".hz-item.found");if(li)flashRing(hzActive,li.dataset.id,"flash");
+});
+$("#hzList").addEventListener("keydown",e=>{
+  const li=e.target.closest(".hz-item.found");
+  if(li&&(e.key==="Enter"||e.key===" ")){e.preventDefault();flashRing(hzActive,li.dataset.id,"flash")}
+});
+$("#hintBtn").addEventListener("click",()=>{
+  const st=hzState[hzActive];
+  if(st.hints<=0||st.done)return;
+  const left=HZ[hzActive].items.filter(i=>!st.found.has(i.id));
+  if(!left.length)return;
+  st.hints--;st.started=true;
+  flashRing(hzActive,left[Math.floor(Math.random()*left.length)].id,"hint");
+  toast("Підказка: придивись до підсвіченої зони (−25 балів)","info",2400);
+  hzHUD();
+});
+$("#hzReset").addEventListener("click",()=>{hzReset(hzActive);toast("Сцену скинуто","info",1500)});
+setInterval(()=>{const st=hzState[hzActive];if(st.started&&!st.done&&!document.hidden){st.ms+=500;$("#hzTime").textContent=fmt(st.ms)}},500);
+hzList();hzHUD();
+/* ================= КАЛЬКУЛЯТОР НАВАНТАЖЕННЯ ================= */
+const AP=[
+  {id:"kettle",n:"Електрочайник",w:2000,ic:"i-kettle"},
+  {id:"heater",n:"Обігрівач",w:1500,ic:"i-heater"},
+  {id:"micro",n:"Мікрохвильовка",w:1300,ic:"i-micro"},
+  {id:"dryer",n:"Фен",w:1800,ic:"i-dryer"},
+  {id:"iron",n:"Праска",w:2200,ic:"i-iron"},
+  {id:"laptop",n:"Ноутбук",w:90,ic:"i-laptop"},
+  {id:"tv",n:"Телевізор",w:120,ic:"i-tv"},
+  {id:"charger",n:"Зарядка телефона",w:25,ic:"i-charger"}
+];
+const apOn=new Set(["kettle","charger"]);
+$("#apGrid").innerHTML=AP.map(a=>'<button class="ap" data-id="'+a.id+'" aria-pressed="'+apOn.has(a.id)+'"><svg class="ic"><use href="#'+a.ic+'"/></svg><span>'+a.n+'</span><span class="w">'+a.w+' Вт</span></button>').join("");
+function calc(){
+  const total=AP.reduce((s,a)=>s+(apOn.has(a.id)?a.w:0),0);
+  const amps=+$("#ampSel").value,limit=amps*220,pct=total/limit;
+  $("#wOut").textContent=total;
+  $("#aOut").textContent="≈ "+(total/220).toFixed(1).replace(".",",")+" А";
+  $("#limitOut").textContent=limit+" Вт";
+  $("#loadPct").textContent=Math.round(pct*100)+"%";
+  const bar=$("#loadBar");
+  bar.style.width=Math.min(100,pct*100)+"%";
+  bar.className=pct>1?"hot":pct>.7?"warn":"";
+  const deg=-90+Math.min(pct,1.25)/1.25*180;
+  $("#needle").style.transform="rotate("+deg+"deg)";
+  const ow=$("#outletWrap");
+  ow.classList.toggle("has",total>0);
+  ow.classList.toggle("warn",pct>.7&&pct<=1);
+  ow.classList.toggle("hot",pct>1);
+  const ob=$("#overBadge");
+  if(pct>1){ob.textContent="⚠ Перевантаження на "+(total-limit)+" Вт — автомат має вибити!";ob.classList.add("show")}else ob.classList.remove("show");
+  const v=$("#verdict"),vi=$("#vIco"),vt=$("#vTitle"),vx=$("#vText");
+  v.classList.remove("v-ok","v-warn","v-hot");
+  if(pct===0){vi.setAttribute("href","#i-plug");vt.textContent="Мережа вільна";vx.textContent="Увімкни прилади зліва — і стеж за стрілкою, розеткою та вердиктом."}
+  else if(pct<=.7){v.classList.add("v-ok");vi.setAttribute("href","#i-check");vt.textContent="Безпечно";vx.textContent="Навантаження в межах норми. Є запас "+(limit-total)+" Вт — але не спокушайся «гірляндою» трійників."}
+  else if(pct<=1){v.classList.add("v-warn");vi.setAttribute("href","#i-alert");vt.textContent="Межа — більше не додавай";vx.textContent="Провід уже теплий. Ще один потужний прилад — і перевантаження. Перенеси частину в іншу групу розеток."}
+  else{v.classList.add("v-hot");vi.setAttribute("href","#i-spark");vt.textContent="Перевантаження!";vx.textContent="Ізоляція гріється й плавиться, розетка іскрить. Справний автомат виб'є групу; несправний — дасть пожежу. Негайно вимкни зайве!"}
+}
+$("#apGrid").addEventListener("click",e=>{
+  const b=e.target.closest(".ap");if(!b)return;
+  const id=b.dataset.id;
+  if(apOn.has(id))apOn.delete(id);else apOn.add(id);
+  b.setAttribute("aria-pressed",apOn.has(id));
+  tone(apOn.has(id)?660:440,.05,"sine",.06);
+  calc();
+});
+$("#ampSel").addEventListener("change",calc);
+$("#calcReset").addEventListener("click",()=>{apOn.clear();$$(".ap").forEach(b=>b.setAttribute("aria-pressed","false"));calc();toast("Усі прилади вимкнено","info",1500)});
+$("#calcRand").addEventListener("click",()=>{
+  apOn.clear();AP.forEach(a=>{if(Math.random()<.45)apOn.add(a.id)});
+  if(apOn.size<2){apOn.add("kettle");apOn.add("iron")}
+  $$(".ap").forEach(b=>b.setAttribute("aria-pressed",apOn.has(b.dataset.id)));
+  calc();toast("Випадковий набір приладів — перевір вердикт!","info",2000);
+});
+calc();
+/* ================= СИМУЛЯТОР ВОГНЕГАСНИКІВ ================= */
+const EXT=[
+  {t:"Іскрить і горить проєктор",ctx:"Прилад увімкнений у розетку 220 В, поруч дорога апаратура.",badge:"Клас E · електроустановки",ic:"i-projector",opts:[
+    {l:"Вуглекислотний (ВВ)",ic:"i-ext-co2",v:"best",why:"CO₂ не проводить струм і не псує техніку. Дозволено до 10 000 В. Не торкайся розтруба — він охолоджується до −70 °C."},
+    {l:"Порошковий (ОП)",ic:"i-ext",v:"ok",why:"Можна до 1000 В з відстані ≥ 1 м, але порошок зіпсує електроніку, а хмара забере видимість."},
+    {l:"Повітряно-пінний (ВПВ)",ic:"i-ext-foam",v:"bad",why:"Піна на водній основі проводить струм — тебе може вразити через струмінь. Категорично ні."}
+  ]},
+  {t:"Спалахнула олія на сковороді",ctx:"Плита увімкнена, олія горить відкритим полум'ям.",badge:"Клас F · олії та жири",ic:"i-pan",opts:[
+    {l:"Кришка / протипожежне полотно",ic:"i-lid",v:"best",why:"Перекрий кисень: ковзни кришкою збоку, вимкни плиту й не відкривай до повного охолодження."},
+    {l:"Вода",ic:"i-drop",v:"bad",why:"Вода миттєво закипає під олією й викидає палаючий фонтан на 2–3 метри. Тяжкі опіки гарантовані."},
+    {l:"Вуглекислотний (ВВ)",ic:"i-ext-co2",v:"bad",why:"Сильний струмінь газу розхлюпує палаючу олію по кухні. Для класу F потрібні спеціальні засоби або кришка."}
+  ]},
+  {t:"Зайнявся кошик із папером",ctx:"Горить і тліє папір у металевому кошику, електрики поруч немає.",badge:"Клас A · тверді речовини",ic:"i-paper",opts:[
+    {l:"Повітряно-пінний (ВПВ)",ic:"i-ext-foam",v:"best",why:"Піна охолоджує й ізолює тліючі матеріали — найкращий вибір для класу A."},
+    {l:"Вода",ic:"i-drop",v:"ok",why:"Для паперу спрацює, якщо поруч немає електрики. Ретельно пролий тліючі місця."},
+    {l:"Вуглекислотний (ВВ)",ic:"i-ext-co2",v:"ok",why:"Полум'я зіб'є, але папір тліє далі: CO₂ не охолоджує, а струмінь рознесе аркуші."}
+  ]},
+  {t:"Спалахнув одяг на людині",ctx:"Полум'я на рукаві куртки колеги. Паніка — найгірший порадник.",badge:"Порятунок людини",ic:"i-shirt",opts:[
+    {l:"«Зупинись — впади — котись» + полотно",ic:"i-cloth",v:"best",why:"Зупини людину, повали, збий полум'я щільною тканиною з голови вниз, лишаючи голову відкритою. Далі — охолодження опіків і 103."},
+    {l:"Порошковий (ОП)",ic:"i-ext",v:"bad",why:"Направляти вогнегасник на людину заборонено: порошок уражає очі й дихальні шляхи, забруднює опікові рани."},
+    {l:"Вуглекислотний (ВВ)",ic:"i-ext-co2",v:"bad",why:"−70 °C по шкірі — обмороження поверх опіків, плюс ризик задухи CO₂ біля обличчя."}
+  ]},
+  {t:"Горить газ біля плити",ctx:"Витік біля вентиля, полум'я лизає шланг.",badge:"Клас C · гази",ic:"i-valve",opts:[
+    {l:"Перекрити газ + порошковий (ОП)",ic:"i-valve",v:"best",why:"Спершу перекрий вентиль — без цього полум'я відновиться. Залишки збий порошком, провітри приміщення, виклич 104."},
+    {l:"Вода",ic:"i-drop",v:"bad",why:"Газ водою не гаситься: струмінь лише рознесе вогонь, а витік триватиме."},
+    {l:"Повітряно-пінний (ВПВ)",ic:"i-ext-foam",v:"bad",why:"Піна не припиняє витік газу — полум'я повернеться. Будь-яка іскра поруч смертельно небезпечна."}
+  ]}
+];
+const extPts={best:2,ok:1,bad:0};
+const extTitles={best:"Найкращий вибір!",ok:"Можна, але не ідеально",bad:"Небезпечна помилка!"};
+const extIco={best:"i-check",ok:"i-alert",bad:"i-x"};
+let extIdx=0,extScore=0,extAnswers=[],extLocked=false;
+const extSim=$("#extSim");
+function extRender(){
+  const s=EXT[extIdx];extLocked=false;
+  extSim.innerHTML=
+    '<div class="sim-top"><span class="pill"><svg class="ic ic-sm" style="color:var(--amber-deep)"><use href="#i-flame"/></svg>Сцена '+(extIdx+1)+"/"+EXT.length+'</span>'+
+    '<span class="pill"><svg class="ic ic-sm" style="color:var(--leaf)"><use href="#i-star"/></svg><b>'+extScore+'</b> балів</span>'+
+    '<span class="sim-dots">'+EXT.map((_,i)=>'<span class="sim-dot'+(i<extAnswers.length?" "+extAnswers[i]:i===extIdx?" cur":"")+'"></span>').join("")+"</span></div>"+
+    '<div class="sim-scene"><div class="s-ic"><svg class="ic"><use href="#'+s.ic+'"/></svg></div><div><span class="tag tag-info">'+s.badge+'</span><h3 style="margin-top:6px">'+s.t+"</h3><p>"+s.ctx+"</p></div></div>"+
+    '<div class="sim-opts" id="extOpts">'+shuffle(s.opts.map((o,i)=>({...o,key:i}))).map(o=>'<button class="sim-opt" data-k="'+o.key+'"><svg class="ic"><use href="#'+o.ic+'"/></svg><span>'+o.l+"</span></button>").join("")+"</div>"+
+    '<div class="sim-feed" id="extFeed"></div>'+
+    '<div class="sim-next" id="extNextWrap" style="display:none"><button class="btn btn-fire btn-sm" id="extNext">'+(extIdx===EXT.length-1?"Результат":"Наступна сцена")+'<svg class="ic ic-sm"><use href="#i-down"/></svg></button></div>';
+}
+function extEnd(){
+  const rating=extScore>=9?"Експерт! Ти обираєш засоби безпомилково.":extScore>=7?"Впевнено. Ще раз пробіжи сцени з помилками.":extScore>=4?"Непогано, але перечитай довідку про вогнегасники нижче.":"Небезпечно мало — повтори розділ і пройди симулятор ще раз.";
+  extSim.innerHTML='<div class="sim-end"><div class="big">'+extScore+"/10</div><h3>"+rating+"</h3>"+
+    '<p>Зелені точки — найкращий вибір (2 бали), жовті — допустимий (1), червоні — небезпечний (0).</p>'+
+    '<div class="sim-dots" style="justify-content:center;margin-bottom:20px">'+extAnswers.map(v=>'<span class="sim-dot '+v+'" style="width:14px;height:14px"></span>').join("")+"</div>"+
+    '<button class="btn btn-fire" data-act="ext-restart"><svg class="ic"><use href="#i-refresh"/></svg>Пройти ще раз</button></div>';
+  if(extScore>=8){sndChord();burst(extSim,30)}
+}
+extSim.addEventListener("click",e=>{
+  if(e.target.closest('[data-act="ext-restart"]')){extIdx=0;extScore=0;extAnswers=[];extRender();return}
+  if(e.target.closest("#extNext")){
+    if(extIdx===EXT.length-1)extEnd();else{extIdx++;extRender()}
+    return;
+  }
+  const b=e.target.closest(".sim-opt");
+  if(!b||extLocked)return;
+  extLocked=true;
+  const s=EXT[extIdx],opt=s.opts[+b.dataset.k],pts=extPts[opt.v];
+  extScore+=pts;extAnswers.push(opt.v);
+  $("#extOpts").classList.add("locked");
+  b.classList.add("chosen","v-"+opt.v);
+  if(opt.v!=="best"){
+    const bestKey=s.opts.findIndex(o=>o.v==="best");
+    const bb=$('#extOpts .sim-opt[data-k="'+bestKey+'"]');if(bb)bb.classList.add("best-hint");
+  }
+  const f=$("#extFeed");
+  f.className="sim-feed show f-"+opt.v;
+  f.innerHTML="<h4><svg class='ic'><use href='#"+extIco[opt.v]+"'/></svg>"+extTitles[opt.v]+'<span class="sim-pts">+'+pts+"</span></h4><p>"+opt.why+"</p>";
+  $("#extNextWrap").style.display="flex";
+  if(opt.v==="best")sndOk();else if(opt.v==="ok")tone(550,.1,"sine",.08);else sndBad();
+});
+extRender();
+/* ================= ЕВАКУАЦІЯ: ПОРЯДОК ================= */
+const EV=[
+  "Повідом викладача і зателефонуй 101 — назви адресу та що горить.",
+  "Без паніки залиш аудиторію за планом евакуації, речі не збирай.",
+  "Спускайся лише сходами — ліфт під час пожежі смертельно небезпечний.",
+  "Зачини за собою двері, не замикаючи на ключ — стримаєш дим і вогонь.",
+  "Зберись у визначеному місці збору та пройди перекличку з групою.",
+  "Зустрінь рятувальників: розкажи, де вогонь і чи лишились люди."
+];
+let evOrder=[],dragFrom=null;
+const evList=$("#evList");
+function evShuffle(){
+  do{evOrder=shuffle([0,1,2,3,4,5])}while(evOrder.every((v,i)=>v===i));
+  $("#evBanner").classList.remove("show");evRender();
+}
+function evRender(){
+  evList.innerHTML=evOrder.map((step,pos)=>
+    '<li class="ev-item" draggable="true" data-pos="'+pos+'">'+
+    '<svg class="ic grip"><use href="#i-grip"/></svg><span class="pos">'+(pos+1)+"</span>"+
+    '<span class="txt">'+EV[step]+"</span>"+
+    '<span class="mvs"><button class="mv" data-dir="-1" aria-label="Перемістити вгору"'+(pos===0?" disabled":"")+'><svg class="ic"><use href="#i-up"/></svg></button>'+
+    '<button class="mv" data-dir="1" aria-label="Перемістити вниз"'+(pos===5?" disabled":"")+'><svg class="ic"><use href="#i-down"/></svg></button></span></li>'
+  ).join("");
+}
+evList.addEventListener("click",e=>{
+  const b=e.target.closest(".mv");if(!b)return;
+  const pos=+b.closest(".ev-item").dataset.pos,np=pos+ +b.dataset.dir;
+  if(np<0||np>5)return;
+  [evOrder[pos],evOrder[np]]=[evOrder[np],evOrder[pos]];
+  $("#evBanner").classList.remove("show");evRender();tone(600,.04,"sine",.05);
+});
+evList.addEventListener("dragstart",e=>{
+  const li=e.target.closest(".ev-item");if(!li)return;
+  dragFrom=+li.dataset.pos;li.classList.add("dragging");
+  e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragFrom)}catch(err){}
+});
+evList.addEventListener("dragover",e=>{
+  e.preventDefault();
+  const li=e.target.closest(".ev-item");
+  $$(".ev-item",evList).forEach(x=>x.classList.toggle("drop-hint",x===li&&+x.dataset.pos!==dragFrom));
+});
+evList.addEventListener("drop",e=>{
+  e.preventDefault();
+  const li=e.target.closest(".ev-item");if(!li||dragFrom===null)return;
+  const to=+li.dataset.pos;
+  const moved=evOrder.splice(dragFrom,1)[0];evOrder.splice(to,0,moved);
+  dragFrom=null;$("#evBanner").classList.remove("show");evRender();tone(660,.05,"sine",.06);
+});
+evList.addEventListener("dragend",()=>{dragFrom=null;$$(".ev-item",evList).forEach(x=>x.classList.remove("dragging","drop-hint"))});
+$("#evCheck").addEventListener("click",()=>{
+  let ok=0;
+  $$(".ev-item",evList).forEach(li=>{
+    const pos=+li.dataset.pos,good=evOrder[pos]===pos;
+    li.classList.remove("ok","bad");void li.offsetWidth;
+    li.classList.add(good?"ok":"bad");if(good)ok++;
+  });
+  if(ok===6){$("#evBanner").classList.add("show");sndChord();burst($(".ev-card"),30);toast("Алгоритм евакуації — бездоганно!","ok",3000)}
+  else{toast(ok+"/6 кроків на своїх місцях. Червоні — перестав.","warn",2600);sndBad()}
+});
+$("#evShuffle").addEventListener("click",()=>{evShuffle();toast("Кроки перемішано","info",1400)});
+evShuffle();
+/* ================= МІФИ ================= */
+$("#myths").addEventListener("click",e=>{
+  const m=e.target.closest(".myth");if(!m)return;
+  const flipped=m.getAttribute("aria-pressed")==="true";
+  m.setAttribute("aria-pressed",!flipped);
+  tone(flipped?440:720,.06,"sine",.06);
+});
+/* ================= СЛР ТРЕНАЖЕР ================= */
+const BPM=110,INT=60000/BPM;
+const pad=$("#pad"),padRing=$("#padRing"),padFeed=$("#padFeed"),breathOv=$("#breathOv");
+let cprRun=false,cprRaf=0,cprStartT=0,cprBeat=-1,cprTaps=0,cprPhase="comp",breathT=0;
+let stTaps=0,stPerfect=0,stCycles=0;
+function cprStats(){
+  $("#stTaps").textContent=stTaps;
+  $("#stAcc").textContent=stTaps?Math.round(stPerfect/stTaps*100)+"%":"—";
+  $("#stCycles").textContent=stCycles;
+  $("#padCount").textContent=cprTaps+"/30";
+}
+function cprPulse(){
+  if(padRing.animate&&!RM){
+    padRing.animate([{transform:"scale(1)",opacity:.85},{transform:"scale(1.32)",opacity:0}],{duration:440,easing:"ease-out"});
+    pad.animate([{transform:"scale(1)"},{transform:"scale(1.045)"},{transform:"scale(1)"}],{duration:190,easing:"ease-out"});
+  }
+  sndTick();
+}
+function cprLoop(t){
+  if(!cprRun)return;
+  if(cprPhase==="comp"){
+    const idx=Math.floor((t-cprStartT)/INT);
+    if(idx!==cprBeat){cprBeat=idx;cprPulse()}
+  }else if(t-breathT>3600){
+    cprPhase="comp";cprStartT=t;cprBeat=-1;cprTaps=0;
+    breathOv.classList.remove("show");
+    padFeed.textContent="Цикл "+(stCycles+1)+" — тримай ритм!";padFeed.className="";
+    cprStats();
+  }
+  cprRaf=requestAnimationFrame(cprLoop);
+}
+function cprStart(){
+  if(cprRun){cprStop(true);return}
+  ensureAudio();
+  cprRun=true;cprPhase="comp";cprStartT=performance.now();cprBeat=-1;cprTaps=0;
+  stTaps=0;stPerfect=0;stCycles=0;
+  breathOv.classList.remove("show");
+  $("#cprStartLbl").textContent="Стоп";$("#cprStartIco").setAttribute("href","#i-stop");
+  padFeed.textContent="Слухай метроном і тисни в ритм";padFeed.className="";
+  cprStats();cprRaf=requestAnimationFrame(cprLoop);
+}
+function cprStop(showToast){
+  cprRun=false;cancelAnimationFrame(cprRaf);
+  breathOv.classList.remove("show");
+  $("#cprStartLbl").textContent="Старт · 110/хв";$("#cprStartIco").setAttribute("href","#i-play");
+  if(showToast&&stTaps>0){
+    const acc=Math.round(stPerfect/stTaps*100);
+    toast("Підсумок: "+stCycles+" цикл(и) 30:2 · влучність "+acc+"%","info",3400);
+    padFeed.textContent="Сесію завершено · влучність "+acc+"%";padFeed.className=acc>=70?"pf":acc>=40?"gd":"ms";
+  }
+}
+pad.addEventListener("click",()=>{
+  if(!cprRun){toast("Спершу натисни «Старт»","info",1600);return}
+  if(cprPhase==="breath"){padFeed.textContent="Зараз 2 вдихи — пауза…";padFeed.className="gd";return}
+  const now=performance.now();
+  const nearest=cprStartT+Math.round((now-cprStartT)/INT)*INT;
+  const dev=Math.round(Math.abs(now-nearest));
+  cprTaps++;stTaps++;
+  let cls,txt;
+  if(dev<=90){cls="pf";txt="Ідеально";stPerfect++;tone(1400,.05,"sine",.07)}
+  else if(dev<=170){cls="gd";txt="Добре";tone(900,.05,"sine",.05)}
+  else{cls="ms";txt="Повз ритм"}
+  padFeed.textContent=txt+" · відхилення ±"+dev+" мс";padFeed.className=cls;
+  if(pad.animate&&!RM)pad.animate([{transform:"scale(.93)"},{transform:"scale(1)"}],{duration:130,easing:"ease-out"});
+  if(cprTaps>=30){
+    stCycles++;cprPhase="breath";breathT=now;
+    breathOv.classList.add("show");
+    padFeed.textContent="30 компресій! Тепер 2 вдихи";padFeed.className="pf";
+    tone(784,.2,"sine",.06);tone(988,.25,"sine",.06,.12);
+  }
+  cprStats();
+});
+$("#cprStart").addEventListener("click",cprStart);
+$("#cprReset").addEventListener("click",()=>{
+  cprStop(false);stTaps=0;stPerfect=0;stCycles=0;cprTaps=0;
+  padFeed.textContent="Натисни «Старт» — і тримай ритм";padFeed.className="";
+  cprStats();toast("Тренажер скинуто","info",1400);
+});
+cprStats();
+/* ================= ТЕСТ ================= */
+const QS=[
+  {q:"За яким номером викликати пожежно-рятувальну службу?",o:[["101",1],["102",0],["103",0],["104",0]],w:"101 — пожежно-рятувальна служба ДСНС. 102 — поліція, 103 — медики, 104 — газова служба."},
+  {q:"Єдиний номер екстреної допомоги в Україні?",o:[["112",1],["911",0],["999",0],["100",0]],w:"112 — єдиний екстрений номер: з'єднує з усіма службами й працює з будь-якого мобільного."},
+  {q:"Твоя перша дія, коли відчув дим в аудиторії?",o:[["Негайно повідом викладача та зателефонуй 101",1],["Відчини вікна, щоб провітрилось",0],["Збери речі й спокійно вийди",0],["Спробуй знайти вогонь сам",0]],w:"Швидке оповіщення рятує життя. Відчинені вікна дають вогню кисень, а пошуки й речі крадуть дорогоцінні секунди."},
+  {q:"Спалахнула олія на сковороді. Що робити НЕ МОЖНА?",o:[["Лити воду",1],["Накрити кришкою",0],["Вимкнути плиту",0],["Використати протипожежне полотно",0]],w:"Вода миттєво випаровується під олією й розкидає палаючі бризки на метри. Правильно: кришка/полотно + вимкнути плиту."},
+  {q:"Чи можна гасити водою електроприлад, увімкнений у мережу?",o:[["Ні — спершу знеструмити",1],["Так, якщо води небагато",0],["Так, але з відстані 1 метр",0],["Так, якщо це ноутбук",0]],w:"Вода проводить струм: струмінь може стати провідником до твого тіла. Спершу вилка/автомат, потім гасіння."},
+  {q:"Людина торкається оголеного дроту під напругою. Перша дія?",o:[["Знеструмити або відштовхнути сухим непровідним предметом",1],["Схопити за руку й відтягнути",0],["Облити водою",0],["Чекати електрика",0]],w:"Поки струм діє, потерпілий — частина кола. Торкнешся голою рукою — станеш другою жертвою. Рубильник, вилка, суха дошка/палиця."},
+  {q:"Під час пожежі в багатоповерхівці евакуюватися треба…",o:[["Сходами",1],["Ліфтом — це швидше",0],["Будь-чим, аби швидше",0],["Через вікно з будь-якого поверху",0]],w:"Ліфт знеструмиться й зупиниться, шахта затягнеться димом — це пастка. Тільки сходи, спокійно, тримаючись поручнів."},
+  {q:"Чому вуглекислотний вогнегасник не тримають за розтруб?",o:[["Він охолоджується до −70 °C — миттєве обмороження",1],["Він б'є струмом",0],["Може вибухнути",0],["Розтруб дуже гарячий",0]],w:"CO₂ різко розширюється й охолоджує розтруб до −70 °C. Тримай лише за ручку та дерев'яну/пластикову частину."},
+  {q:"Правильна частота компресій під час СЛР у дорослого?",o:[["100–120 за хвилину",1],["60–80 за хвилину",0],["140–160 за хвилину",0],["Скільки вийде",0]],w:"100–120/хв, глибина 5–6 см, 30 компресій : 2 вдихи. Повільніше — недостатній кровотік, швидше — серце не встигає наповнюватись."},
+  {q:"Де безпечно заряджати телефон уночі в гуртожитку?",o:[["На столі, подалі від ліжка й паперу",1],["Під подушкою — щоб не загубився",0],["На ліжку біля ковдри",0],["На матраці біля себе",0]],w:"Літієвому акумулятору потрібен тепловідвід. М'які речі перекривають його — перегрів і загоряння просто в ліжку."}
+];
+const LET=["А","Б","В","Г"];
+let qOrder=[],qIdx=0,qScore=0,qMissed=[],qLocked=false,qRuns=[];
+const qBest=()=>store.get("sb-quiz-best",null);
+function paintQBest(){const b=qBest();$("#qBestTop").textContent=b===null?"—":b+"/10"}
+function quizRun(){
+  qOrder=shuffle(QS.map((_,i)=>i));
+  qRuns=qOrder.map(i=>({src:QS[i],opts:shuffle(QS[i].o.map((o,j)=>({t:o[0],ok:!!o[1]})))}));
+  qIdx=0;qScore=0;qMissed=[];
+  $("#quizEnd").classList.remove("show");$("#quizBody").style.display="";
+  paintQBest();qRender();
+}
+function qRender(){
+  qLocked=false;
+  const run=qRuns[qIdx];
+  $("#qNum").textContent=qIdx+1;
+  $("#qBar").style.width=((qIdx+1)/10*100)+"%";
+  $("#qText").textContent=run.src.q;
+  $("#qOpts").classList.remove("locked");
+  $("#qOpts").innerHTML=run.opts.map((o,i)=>'<button class="qopt" data-i="'+i+'"><span class="let">'+LET[i]+"</span><span>"+o.t+"</span></button>").join("");
+  $("#qWhy").classList.remove("show");
+  $("#qNextWrap").classList.remove("show");
+  $("#qNext").innerHTML=(qIdx===9?"Результат":"Далі")+'<svg class="ic ic-sm"><use href="#i-down"/></svg>';
+}
+$("#qOpts").addEventListener("click",e=>{
+  const b=e.target.closest(".qopt");if(!b||qLocked)return;
+  qLocked=true;$("#qOpts").classList.add("locked");
+  const run=qRuns[qIdx],i=+b.dataset.i,opts=$$(".qopt");
+  const correct=run.opts.findIndex(o=>o.ok);
+  opts[correct].classList.add("right");
+  if(run.opts[i].ok){qScore++;sndOk()}
+  else{b.classList.add("wrong");sndBad();qMissed.push({q:run.src.q,a:run.opts[correct].t})}
+  $("#qWhyTxt").textContent=run.src.w;
+  $("#qWhy").classList.add("show");
+  $("#qNextWrap").classList.add("show");
+});
+$("#qNext").addEventListener("click",()=>{
+  if(qIdx===9){qEnd();return}
+  qIdx++;qRender();
+});
+function qEnd(){
+  $("#quizBody").style.display="none";
+  const end=$("#quizEnd");end.classList.add("show");
+  $("#endScore").textContent=qScore+"/10";
+  const grade=qScore===10?"Бездоганно! Ти готовий діяти в надзвичайній ситуації.":qScore>=8?"Відмінно! Ще раз пробіжи пояснення до помилок.":qScore>=6?"Добре, але повтори розділи з помилками.":qScore>=4?"Задовільно. Перечитай правила й алгоритми — і ще раз.":"Небезпечно мало знань. Пройди матеріал ще раз — це про життя.";
+  $("#endGrade").textContent=grade;
+  const prev=qBest(),rec=prev===null||qScore>prev;
+  if(rec)store.set("sb-quiz-best",qScore);
+  $("#endBest").innerHTML='<svg class="ic ic-sm" style="color:var(--grape)"><use href="#i-star"/></svg>'+(rec?"Новий рекорд!":"Рекорд: "+Math.max(prev,qScore)+"/10");
+  paintQBest();
+  $("#endReview").innerHTML=qMissed.length
+    ?"<h4><svg class='ic ic-sm'><use href='#i-alert'/></svg>Робота над помилками ("+qMissed.length+")</h4>"+qMissed.map(m=>'<div class="rv"><b>'+m.q+"</b><span>✓ "+m.a+"</span></div>").join("")
+    :'<p class="perfect"><svg class="ic"><use href="#i-shield"/></svg>Жодної помилки — блискуче!</p>';
+  const C=339.292,ring=$("#ringFg");
+  ring.style.strokeDashoffset=C;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ring.style.strokeDashoffset=C*(1-qScore/10)}));
+  if(qScore>=8){sndChord();burst($(".quiz-card"),34)}
+}
+$("#quizRestart").addEventListener("click",quizRun);
+quizRun();
+/* ================= ЧЕКЛИСТ ================= */
+const CK=[
+  "Знаю план евакуації та обидва виходи з поверху",
+  "Проходи й двері в аудиторії вільні",
+  "Знаю, де вогнегасник і кнопка пожежної сигналізації",
+  "Вимикаю електроприлади після занять",
+  "Заряджаю телефон на столі, не в ліжку",
+  "Не користуюся пошкодженими кабелями й розетками",
+  "Обігрівач удома — за 0,5 м від тканин, не залишаю на ніч",
+  "101 та 112 збережені в телефоні"
+];
+let ckState=store.get("sb-checklist",CK.map(()=>false));
+if(!Array.isArray(ckState)||ckState.length!==CK.length)ckState=CK.map(()=>false);
+let ckCelebrated=ckState.every(Boolean);
+function ckRender(){
+  $("#ckList").innerHTML=CK.map((t,i)=>'<label class="ck'+(ckState[i]?" done":"")+'"><input type="checkbox" data-i="'+i+'"'+(ckState[i]?" checked":"")+'><span class="box"><svg class="ic"><use href="#i-check"/></svg></span><span>'+t+"</span></label>").join("");
+  const n=ckState.filter(Boolean).length,pct=n/CK.length;
+  $("#ckRing").style.strokeDashoffset=213.63*(1-pct);
+  $("#ckPct").textContent=Math.round(pct*100)+"%";
+  $("#ckCount").textContent="Виконано "+n+" із "+CK.length+" пунктів";
+}
+$("#ckList").addEventListener("change",e=>{
+  const inp=e.target.closest("input[data-i]");if(!inp)return;
+  ckState[+inp.dataset.i]=inp.checked;
+  store.set("sb-checklist",ckState);
+  inp.closest(".ck").classList.toggle("done",inp.checked);
+  const n=ckState.filter(Boolean).length,pct=n/CK.length;
+  $("#ckRing").style.strokeDashoffset=213.63*(1-pct);
+  $("#ckPct").textContent=Math.round(pct*100)+"%";
+  $("#ckCount").textContent="Виконано "+n+" із "+CK.length+" пунктів";
+  tone(inp.checked?760:480,.05,"sine",.06);
+  if(n===CK.length&&!ckCelebrated){ckCelebrated=true;sndChord();burst($(".ck-card"),28);toast("Повна готовність! Ти та приміщення під захистом.","ok",3400)}
+  if(n<CK.length)ckCelebrated=false;
+});
+$("#ckReset").addEventListener("click",()=>{ckState=CK.map(()=>false);ckCelebrated=false;store.set("sb-checklist",ckState);ckRender();toast("Відмітки скинуто","info",1500)});
+$("#ckDownload").addEventListener("click",()=>{
+  const d=new Date().toLocaleDateString("uk-UA");
+  const lines=[
+    "═══════════════════════════════════════════════",
+    "ПАМ'ЯТКА З ПОЖЕЖНОЇ ТА ЕЛЕКТРОБЕЗПЕКИ",
+    "КЗ СОР «Шосткинський фаховий медичний коледж»",
+    "Для здобувачів освіти · сформовано "+d,
+    "═══════════════════════════════════════════════","",
+    "ЕКСТРЕНІ НОМЕРИ",
+    "  101 — пожежно-рятувальна служба (ДСНС)",
+    "  112 — єдиний екстрений номер",
+    "  103 — екстрена медична допомога",
+    "  102 — поліція · 104 — аварійна газова служба","",
+    "ГОЛОВНІ ПРАВИЛА",
+    "  • Евакуаційні виходи й проходи — завжди вільні.",
+    "  • Жодних «гірлянд» із трійників: 16 А ≈ 3520 Вт на групу.",
+    "  • Пошкоджені кабелі, іскри, гарячі вилки — знеструм і повідом.",
+    "  • Палаючу олію — кришкою/полотном, НІКОЛИ водою.",
+    "  • Електроприлади під напругою водою не гасять.",
+    "  • Зарядка телефона — на столі, не в ліжку.",
+    "  • Обігрівач — за 0,5 м від тканин; праску вимкни одразу.",
+    "  • Під час пожежі — тільки сходи, ліфт заборонений.","",
+    "АЛГОРИТМ ЕВАКУАЦІЇ",
+    ...EV.map((s,i)=>"  "+(i+1)+". "+s),"",
+    "ПЕРША ДОПОМОГА — КОРОТКО",
+    "  Опік: охолоджуй прохолодною водою 15–20 хв, чиста суха серветка,",
+    "  без олії/кремів, пухирі не проколювати. Великому/глибокому опіку — 103.",
+    "  Електротравма: спершу знеструм! Не торкатися голою рукою.",
+    "  103 — завжди. Немає дихання — СЛР 30:2, 100–120/хв, глибина 5–6 см.","",
+    "МІЙ ЧЕКЛИСТ ГОТОВНОСТІ",
+    ...CK.map((t,i)=>"  ["+(ckState[i]?"x":" ")+"] "+t),"",
+    "У надзвичайній ситуації виконуй вказівки рятувальників",
+    "та офіційні інструкції закладу. Бережи себе!"
+  ];
+  const blob=new Blob(["\uFEFF"+lines.join("\n")],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="pamyatka-bezpeky-shostka.txt";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast("Пам'ятку завантажено — роздрукуй і тримай під рукою","ok",3000);sndOk();
+});
+ckRender();
+/* ================= РІК ================= */
+$("#year").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
